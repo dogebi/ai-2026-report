@@ -1,0 +1,220 @@
+{
+ "note": "2026년 중국 프런티어 모델. 일부 날짜/가격은 보충 조사로 갱신 대상.",
+ "qwen": [
+  {
+   "name": "Qwen3.8 Max",
+   "date": "2026-08-03",
+   "api_id": "qwen3.8-max",
+   "open_weights": false,
+   "params": "약 2.4T MoE (3자 카탈로그)",
+   "context": "1M tokens",
+   "license": "Proprietary (가중치 비공개)",
+   "price_in": "$2.00",
+   "price_out": "$6.00",
+   "benchmarks": {
+    "GPQA Diamond": "92.8% (Artificial Analysis)",
+    "Terminal-Bench 2.1": "88.8% (Artificial Analysis)",
+    "HLE": "43.1% (Artificial Analysis)",
+    "MMMU-Pro": "83% (Artificial Analysis)"
+   },
+   "notes": "최상위 Max 티어. 0902 스냅샷에서 가격 동결($2/$6). 텍스트·이미지·비디오 입력, reasoning 기본 xhigh. 늦은 2026 기준 Qwen4 Max로 대체(deprecated).",
+   "sources": [
+    "https://artificialanalysis.ai/models/qwen3-8-max",
+    "https://no-no-update.com/en/models/qwen",
+    "https://moerouter.com/en/blog/qwen3-8-review"
+   ]
+  },
+  {
+   "name": "Qwen3.8 Flash",
+   "date": "2026-08-26",
+   "api_id": null,
+   "open_weights": true,
+   "params": "unknown",
+   "context": "unknown",
+   "license": "unknown",
+   "price_in": null,
+   "price_out": null,
+   "benchmarks": {},
+   "notes": "Qwen3.8 저비용 멀티모달 라인. 세부 스펙은 보충 조사 필요.",
+   "sources": ["https://no-no-update.com/en/models/qwen"]
+  },
+  {
+   "name": "Qwen3.8 Max (0902)",
+   "date": "2026-09-02",
+   "api_id": "qwen3.8-max-0902",
+   "open_weights": false,
+   "params": "약 2.4T MoE",
+   "context": "1M tokens (984k, AA)",
+   "license": "Proprietary",
+   "price_in": "$2.00",
+   "price_out": "$6.00",
+   "benchmarks": {
+    "GPQA Diamond": "92.8% (AA)",
+    "Terminal-Bench 2.1": "88.8% (AA)",
+    "HLE": "43.1% (AA)",
+    "SciCode": "52.1% (AA)"
+   },
+   "notes": "동일 가격의 스냅샷 업데이트. AA 측정 TTFT ~84초, 출력 73 tok/s.",
+   "sources": [
+    "https://artificialanalysis.ai/models/qwen3-8-max",
+    "https://moerouter.com/en/blog/qwen3-8-review"
+   ]
+  },
+  {
+   "name": "Qwen3.8 Omni Flash",
+   "date": "2026-09-18",
+   "api_id": null,
+   "open_weights": null,
+   "params": "unknown",
+   "context": "unknown",
+   "license": "unknown",
+   "price_in": null,
+   "price_out": null,
+   "benchmarks": {},
+   "notes": "오디오·비디오 입출력 중심 라인. 보충 조사 필요.",
+   "sources": ["https://no-no-update.com/en/models/qwen"]
+  },
+  {
+   "name": "Qwen4 Max / Qwen4 Max Preview",
+   "date": "2026-11-16",
+   "api_id": null,
+   "open_weights": false,
+   "params": "unknown",
+   "context": "1M tokens",
+   "license": "Proprietary",
+   "price_in": null,
+   "price_out": null,
+   "benchmarks": {},
+   "notes": "Qwen4 세대 최상위 Max. 프리뷰와 함께 공개된 것으로 기록.",
+   "sources": ["https://no-no-update.com/en/models/qwen", "https://docs.qwencloud.com/changelog/models"]
+  },
+  {
+   "name": "Qwen4-35B-A3B",
+   "date": "2026-12-04",
+   "api_id": null,
+   "open_weights": true,
+   "params": "35B 총 파라미터 / A3B 활성",
+   "context": "unknown",
+   "license": "unknown",
+   "price_in": null,
+   "price_out": null,
+   "benchmarks": {},
+   "notes": "Qwen4 세대 소형 오픈웨이트 MoE.",
+   "sources": ["https://docs.qwencloud.com/changelog/models"]
+  },
+  {
+   "name": "Qwen3.8 Flash Next",
+   "date": "2026-12-15",
+   "api_id": "qwen3.8-flash-next",
+   "open_weights": true,
+   "params": "not disclosed",
+   "context": "262K tokens (33K max output)",
+   "license": "Open weights (표기 미확인)",
+   "price_in": "$0.15",
+   "price_out": "$0.50",
+   "benchmarks": {
+    "DeepSWE v1.1": "58.7% (3자, 미검증)",
+    "GPQA": "91.7% (3자, 미검증)",
+    "HLE": "35.9% (3자, 미검증)",
+    "SWE-bench Pro": "62.5% (3자, 미검증)",
+    "SWE-bench Multilingual": "81% (3자, 미검증)"
+   },
+   "notes": "호스팅 Qwen3.8 Flash의 기반 오픈웨이트 멀티모달 추론 모델. 텍스트·이미지·비디오 입력. 날짜는 OpenRouter 카탈로그 첫 등재일(12-15). 공식 벤치 표 없음.",
+   "sources": [
+    "https://no-no-update.com/en/models/qwen/qwen3.8-flash-next",
+    "https://atlabyte.com/en/ai/models/qwen3-8-flash-next"
+   ]
+  }
+ ],
+ "deepseek": [
+  {
+   "name": "DeepSeek-V4 preview",
+   "date": "2026-04-24",
+   "api_id": null,
+   "open_weights": null,
+   "params": "unknown",
+   "context": "unknown",
+   "license": "MIT (V4 계열)",
+   "price_in": null,
+   "price_out": null,
+   "benchmarks": {},
+   "notes": "V4-Pro 프리뷰가 4/24 먼저 공개된 것으로 기록.",
+   "sources": ["https://agitracker.io/blog/deepseek-v4", "https://deepseekai.guide/models/deepseek-v4/"]
+  },
+  {
+   "name": "DeepSeek-V4-Flash (GA)",
+   "date": "2026-07-31",
+   "api_id": "deepseek-flash",
+   "open_weights": true,
+   "params": "MoE (unknown)",
+   "context": "1M tokens",
+   "license": "MIT",
+   "price_in": null,
+   "price_out": null,
+   "benchmarks": {},
+   "notes": "V4-Flash 정식 출시(GA). 세부 스펙은 보충 조사 대상.",
+   "sources": ["https://deepseekai.guide/models/deepseek-v4/", "https://agitracker.io/blog/deepseek-v4"]
+  },
+  {
+   "name": "DeepSeek-V4-Pro",
+   "date": "2026-08-13",
+   "api_id": "deepseek-v4-pro",
+   "open_weights": true,
+   "params": "1.6T total / 49B active MoE",
+   "context": "1M tokens (384K max output)",
+   "license": "MIT",
+   "price_in": "$1.32 peak / $0.66 off-peak",
+   "price_out": "$3.96 peak / $1.98 off-peak",
+   "benchmarks": {
+    "GPQA Diamond": "92.4 (자사 보고)",
+    "DeepSWE v1.1": "62.7 (자사 보고)",
+    "Terminal-Bench 2.1": "87.9 (자사 보고)",
+    "HLE with tools": "60.0 (자사 보고)",
+    "Agents' Last Exam": "25.7 (자사 보고)"
+   },
+   "notes": "V4-Pro 프리뷰(4/24)의 GA 빌드. OpenAI Responses API와 reasoning effort 3단계(low/high/max). 피크/오프피크 가격제는 8/16 시행. 텍스트 전용. Hugging Face에 DeepSeek-V4-Pro-0813 공개. 9/10에 단계적 퇴역을 언급했으나 같은 날 체인지로그는 유지로 적힘.",
+   "sources": ["https://agitracker.io/blog/deepseek-v4", "https://deepseekai.guide/models/deepseek-v4/"]
+  },
+  {
+   "name": "DeepSeek-V4.1-Flash",
+   "date": "2026-09-10",
+   "api_id": "deepseek-flash (v4.1-flash)",
+   "open_weights": true,
+   "params": "552B total MoE / 8B active(prefill), 16B active(decode)",
+   "context": "1M tokens (384K max output)",
+   "license": "MIT",
+   "price_in": "$0.30 peak / $0.15 off-peak (캐시 히트 $0.006/0.003)",
+   "price_out": "$1.20 peak / $0.60 off-peak",
+   "benchmarks": {
+    "DeepSWE v1.1": "74.2 (자사 보고)",
+    "Terminal-Bench 2.1": "90.6 (자사 보고)",
+    "HLE with tools": "63.9 (자사 보고)",
+    "Agents' Last Exam": "31.8 (자사 보고)",
+    "HLE no tools": "39.1 (자사 보고)",
+    "GPQA Diamond": "90.9 (자사 보고)"
+   },
+   "notes": "552B MoE, 네이티브 멀티모달 비전, 비대칭 Causal Encoder-Decoder 설계로 KV 캐시를 V4-Flash의 약 1/4로 축소. API id는 deepseek-flash. 이후 스냅샷 1017·1214(V4.1-Flash-1017: DeepSWE 77.0, Agents' Last Exam 35.4, HLE no tools 44.0).",
+   "sources": [
+    "https://agitracker.io/blog/deepseek-v4",
+    "https://deepseekai.guide/models/deepseek-v4/",
+    "https://docs.qwencloud.com/models/deepseek-v4-1-flash"
+   ]
+  }
+ ],
+ "other_zh": [],
+ "price_notes": [
+  "DeepSeek은 피크/오프피크 이중 가격제와 캐시 히트 대폭 할인(입력 캐시 히트 $0.006/M)을 2026년 내내 유지",
+  "DeepSeek V4.1-Flash 출력 단가는 Claude Opus 5.5($20)·GPT-6 Astra($50) 대비 1/16~1/40 수준",
+  "Qwen은 Flash/Max 두 가격대를 유지하면서 Max 스냅샷($2/$6)과 Flash Next($0.15/$0.50)로 해상도 높은 가격 사다리 구성"
+ ],
+ "sources": [
+  {"url": "https://agitracker.io/blog/deepseek-v4", "title": "DeepSeek V4 Explained: Architecture, Pricing and API Access"},
+  {"url": "https://deepseekai.guide/models/deepseek-v4/", "title": "DeepSeek V4 Family: V4-Pro, V4.1-Flash, Prices and Timeline"},
+  {"url": "https://docs.qwencloud.com/models/deepseek-v4-1-flash", "title": "QwenCloud model page: deepseek-v4.1-flash"},
+  {"url": "https://docs.qwencloud.com/changelog/models", "title": "QwenCloud model releases changelog"},
+  {"url": "https://artificialanalysis.ai/models/qwen3-8-max", "title": "Qwen3.8 Max — Artificial Analysis"},
+  {"url": "https://no-no-update.com/en/models/qwen", "title": "Qwen release history"},
+  {"url": "https://no-no-update.com/en/models/qwen/qwen3.8-flash-next", "title": "Qwen3.8 Flash Next spec sheet"},
+  {"url": "https://atlabyte.com/en/ai/models/qwen3-8-flash-next", "title": "Qwen3.8-Flash-Next — specs and benchmarks"}
+ ]
+}

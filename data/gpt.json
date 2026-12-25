@@ -1,0 +1,809 @@
+{
+ "releases": [
+  {
+   "name": "GPT-5.3-Codex",
+   "release_date": "2026-02-05",
+   "api_ids": [
+    "gpt-5.3-codex"
+   ],
+   "context_window": "400,000 tokens (max input 272,000 / max output 128,000)",
+   "price_input_per_mtok_usd": 1.75,
+   "price_output_per_mtok_usd": 14.0,
+   "benchmarks": {
+    "SWE-Bench Pro (Public, xhigh)": "56.8%",
+    "Terminal-Bench 2.0 (xhigh)": "77.3%",
+    "OSWorld-Verified": "64.7%",
+    "SWE-Lancer (IC-Diamond subset, xhigh)": "81%",
+    "Cybersecurity CTF": "77.6%"
+   },
+   "notes": "출시가/현재가 $1.75/$14 (cached $0.175). Codex+GPT-5 학습 스택 통합, ~25% 빠름. 자사 모델로 자체 학습·배포를 디버깅한 첫 모델. 사이버 High 첫 분류, Trusted Access for Cyber 동시 시작. 현재 Deprecated 표기. SWE-Bench Pro 56.8%는 발표 부록 xhigh 기준(2차 요약은 57%로 반올림).",
+   "sources": [
+    "https://openai.com/index/introducing-gpt-5-3-codex/",
+    "https://developers.openai.com/api/docs/models/gpt-5.3-codex",
+    "https://llmbenchmark.ai/launches/gpt-5-3-codex",
+    "https://benchlm.ai/models/gpt-5-3-codex"
+   ]
+  },
+  {
+   "name": "GPT-5.3-Codex-Spark",
+   "release_date": "2026-02-12",
+   "api_ids": [],
+   "context_window": "128,000 tokens (text-only)",
+   "price_input_per_mtok_usd": null,
+   "price_output_per_mtok_usd": null,
+   "benchmarks": {},
+   "notes": "연구 프리뷰. ChatGPT Pro 우선, API는 소수 디자인 파트너. Cerebras WSE-3, >1000 tok/s 주장. 128K·텍스트 전용, 별도 레이트리밋. 공개 수치 벤치마크 없음 → benchmarks 미기재. 공개 모델 문서가 없어 가격·api_id 미확인.",
+   "sources": [
+    "https://openai.com/index/introducing-gpt-5-3-codex-spark/",
+    "https://help.openai.com/en/articles/9624314-model-release-notes"
+   ]
+  },
+  {
+   "name": "GPT-Realtime-1.5",
+   "release_date": "2026-02-23",
+   "api_ids": [
+    "gpt-realtime-1.5"
+   ],
+   "context_window": "unknown",
+   "price_input_per_mtok_usd": null,
+   "price_output_per_mtok_usd": null,
+   "benchmarks": {},
+   "notes": "음성-음성 실시간 모델 1.5. 출시일은 benchlm(API changelog) 기준. 현재 가격표에 1.5 단가가 없어 가격 null.",
+   "sources": [
+    "https://benchlm.ai/model-updates/providers/openai",
+    "https://platform.openai.com/docs/pricing"
+   ]
+  },
+  {
+   "name": "GPT-5.3 Instant",
+   "release_date": "2026-03-03",
+   "api_ids": [
+    "gpt-5.3-chat-latest"
+   ],
+   "context_window": "128,000 tokens (모델 문서에 max input 272,000으로도 표기되어 불일치) / max output 16,384",
+   "price_input_per_mtok_usd": 1.75,
+   "price_output_per_mtok_usd": 14.0,
+   "benchmarks": {
+    "Hallucination reduction vs prior (high-stakes, web)": "26.8%",
+    "Hallucination reduction vs prior (high-stakes, no web)": "19.7%",
+    "Hallucination reduction vs prior (user-flagged, web)": "22.5%",
+    "Hallucination reduction vs prior (user-flagged, no web)": "9.6%"
+   },
+   "notes": "ChatGPT 전 사용자 즉시 배포. API ID gpt-5.3-chat-latest. 현재 API에서 Shut down. 컨텍스트는 문서에 128,000으로 적혔으나 같은 문서에 max input 272,000으로도 표기 → 불일치. 수치는 내부 hallucination 감소율만 공개.",
+   "sources": [
+    "https://openai.com/index/gpt-5-3-instant/",
+    "https://developers.openai.com/api/docs/models/gpt-5.3-chat-latest"
+   ]
+  },
+  {
+   "name": "GPT-5.4 / GPT-5.4 Pro",
+   "release_date": "2026-03-05",
+   "api_ids": [
+    "gpt-5.4",
+    "gpt-5.4-pro"
+   ],
+   "context_window": "1,050,000 tokens (max output 128,000; 272K 초과 입력은 2x input·1.5x output 과금)",
+   "price_input_per_mtok_usd": 2.5,
+   "price_output_per_mtok_usd": 15.0,
+   "benchmarks": {
+    "GPQA Diamond (xhigh)": "93.0%",
+    "HLE (with tools)": "52.1%",
+    "HLE (without tools)": "39.8%",
+    "MMMU-Pro (no tools)": "81.2%",
+    "MMMU-Pro (with Python)": "81.5%",
+    "SWE-Bench Pro (Public, xhigh)": "57.7%",
+    "Terminal-Bench 2.0": "75.1%",
+    "OSWorld-Verified": "75.0%",
+    "GDPval": "83.0%",
+    "BrowseComp (GPT-5.4 Pro)": "89.3%",
+    "Tau2-bench (telecom)": "98.9%",
+    "ARC-AGI-1 (Verified, xhigh)": "94%",
+    "MCP Atlas": "67.2%",
+    "Toolathlon": "54.6%"
+   },
+   "notes": "$2.50/$15, cached $0.25 (현재 동일). Pro $30/$180, cached 할인 없음. 네이티브 computer-use를 갖춘 첫 범용 모델, tool search·1M 컨텍스트. GPT-5.2 대비 GDPval 70.9%→83.0%, 환각 주장 33% 감소. 사이버 High. 272K 초과 입력은 2x/1.5x 과금. Pro의 벤치마크는 BrowseComp 89.3%만 공개.",
+   "sources": [
+    "https://openai.com/index/introducing-gpt-5-4/",
+    "https://developers.openai.com/api/docs/models/gpt-5.4",
+    "https://developers.openai.com/api/docs/models/gpt-5.4-pro",
+    "https://llm-stats.com/models/gpt-5.4"
+   ]
+  },
+  {
+   "name": "GPT-5.4 mini / GPT-5.4 nano",
+   "release_date": "2026-03-17",
+   "api_ids": [
+    "gpt-5.4-mini",
+    "gpt-5.4-nano"
+   ],
+   "context_window": "400,000 tokens (max input 272,000 / max output 128,000)",
+   "price_input_per_mtok_usd": 0.75,
+   "price_output_per_mtok_usd": 4.5,
+   "benchmarks": {
+    "GPT-5.4 mini: GPQA Diamond (xhigh)": "88.0%",
+    "GPT-5.4 mini: SWE-Bench Pro (Public)": "54.4%",
+    "GPT-5.4 mini: Terminal-Bench 2.0": "60.0%",
+    "GPT-5.4 mini: OSWorld-Verified": "72.1%",
+    "GPT-5.4 mini: HLE with tool": "41.5%",
+    "GPT-5.4 mini: HLE without tools": "28.2%",
+    "GPT-5.4 mini: MMMU-Pro": "76.6%",
+    "GPT-5.4 nano: GPQA Diamond (xhigh)": "82.8%",
+    "GPT-5.4 nano: SWE-Bench Pro (Public)": "52.4%",
+    "GPT-5.4 nano: OSWorld-Verified": "39.0%",
+    "GPT-5.4 nano: Terminal-Bench 2.0": "46.3%"
+   },
+   "notes": "mini $0.75/$4.50, nano $0.20/$1.25. mini는 GPT-5 mini보다 2x+ 빠르고 Codex 쿼터의 30%만 소모. ChatGPT Free/Go엔 Thinking 메뉴의 mini, 유료는 레이트리밋 fallback. nano는 API 전용, 현재 Deprecated.",
+   "sources": [
+    "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/",
+    "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+    "https://developers.openai.com/api/docs/models/gpt-5.4-nano"
+   ]
+  },
+  {
+   "name": "GPT-5.5 / GPT-5.5 Pro",
+   "release_date": "2026-04-23",
+   "api_ids": [
+    "gpt-5.5",
+    "gpt-5.5-pro"
+   ],
+   "context_window": "1,050,000 tokens (max output 128,000; 272K 초과 시 2x input·1.5x output)",
+   "price_input_per_mtok_usd": 5.0,
+   "price_output_per_mtok_usd": 30.0,
+   "benchmarks": {
+    "Terminal-Bench 2.0": "82.7%",
+    "SWE-Bench Pro": "58.6%",
+    "GDPval": "84.9%",
+    "OSWorld-Verified": "78.7%",
+    "Tau2-bench (telecom, no prompt tuning)": "98.0%",
+    "FinanceAgent": "60.0%",
+    "OfficeQA Pro": "54.1%",
+    "GPQA Diamond (xhigh)": "94%",
+    "ARC-AGI-1 (Verified, xhigh)": "95%",
+    "FrontierMath Tier 1-3": "51.7%",
+    "FrontierMath Tier 4": "35.4%",
+    "GPT-5.5 Pro: HLE (with tools)": "57%",
+    "GPT-5.5 Pro: FrontierMath Tier 4": "40%",
+    "GPT-5.5 Pro: BrowseComp": "90%",
+    "GPT-5.5 Pro: GDPval (wins or ties)": "82%"
+   },
+   "notes": "API 4/24 개방. $5/$30 (cached $0.50) = GPT-5.4의 2배(가격 인상). Pro $30/$180, cached 할인 없음. GPT-5.5 Instant가 05-05 ChatGPT 기본 모델로 GPT-5.3 Instant 대체. 코드네임 'Spud'. 5월 'goblin' 단어 과다 출력 이슈를 OpenAI가 인정(위키피디아).",
+   "sources": [
+    "https://openai.com/index/introducing-gpt-5-5/",
+    "https://developers.openai.com/api/docs/models/gpt-5.5",
+    "https://llm-stats.com/models/gpt-5.5",
+    "https://en.wikipedia.org/wiki/GPT-5.5"
+   ]
+  },
+  {
+   "name": "GPT-Audio-1.5",
+   "release_date": "2026-04-23",
+   "api_ids": [
+    "gpt-audio-1.5"
+   ],
+   "context_window": "unknown",
+   "price_input_per_mtok_usd": 2.5,
+   "price_output_per_mtok_usd": 10.0,
+   "benchmarks": {},
+   "notes": "Chat Completions audio-in/audio-out. 텍스트 $2.50/$10, 오디오 $32/$64. GPT-5.5와 같은 날 공개. 표의 가격은 텍스트 기준.",
+   "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-audio-1.5",
+    "https://platform.openai.com/docs/pricing"
+   ]
+  },
+  {
+   "name": "GPT-5.5-Cyber (limited preview)",
+   "release_date": "2026-05-07",
+   "api_ids": [
+    "gpt-5.5-cyber-preview"
+   ],
+   "context_window": "unknown",
+   "price_input_per_mtok_usd": 12.5,
+   "price_output_per_mtok_usd": 75.0,
+   "benchmarks": {
+    "UK AI Security Institute cyber tasks (avg pass rate)": "71.4% (±8.0%)"
+   },
+   "notes": "Trusted Access for Cyber 검증 팀 대상 제한 프리뷰(05-07). 같은 날 GPT-5.5 TAC 확대 발표. 가격은 pricing 문서 short context 기준 $12.50/$75, cached $1.25. 컨텍스트 미확인. AISI 71.4%는 위키피디아 인용.",
+   "sources": [
+    "https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber",
+    "https://cnbc.com/2026/05/07/openai-rolls-out-new-gpt-5point5-cyber-to-vetted-cybersecurity-teams.html",
+    "https://platform.openai.com/docs/pricing",
+    "https://en.wikipedia.org/wiki/GPT-5.5"
+   ]
+  },
+  {
+   "name": "GPT-Realtime-2.1 / GPT-Realtime-2.1 mini",
+   "release_date": "2026-07-06",
+   "api_ids": [
+    "gpt-realtime-2.1",
+    "gpt-realtime-2.1-mini"
+   ],
+   "context_window": "128,000 tokens (max output 32,000)",
+   "price_input_per_mtok_usd": 4.0,
+   "price_output_per_mtok_usd": 24.0,
+   "benchmarks": {},
+   "notes": "툴 사용·조절 가능한 reasoning effort 지원. 2.1 가격: 텍스트 $4/$24, 오디오 $32/$64, 이미지 $5. 미니 텍스트 $0.60/$2.40. 지식 컷오프 2024-09-30. 표 가격은 텍스트 기준. 출시일은 benchlm 기준.",
+   "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-realtime-2.1",
+    "https://platform.openai.com/docs/pricing",
+    "https://benchlm.ai/model-updates/providers/openai"
+   ]
+  },
+  {
+   "name": "GPT-5.6 Sol / GPT-5.6 Terra / GPT-5.6 Luna",
+   "release_date": "2026-07-09",
+   "api_ids": [
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-5.6-luna",
+    "gpt-5.6"
+   ],
+   "context_window": "1,050,000 tokens (max input 922,000 / max output 128,000)",
+   "price_input_per_mtok_usd": 5.0,
+   "price_output_per_mtok_usd": 30.0,
+   "benchmarks": {
+    "GPT-5.6 Sol: GPQA Diamond (Vals AI, independent)": "95.2%",
+    "GPT-5.6 Sol: GPQA Diamond (max effort, OpenAI)": "95%",
+    "GPT-5.6 Terra: GPQA Diamond (max effort)": "93%",
+    "GPT-5.6 Sol: Agents' Last Exam": "53.6",
+    "GPT-5.6 Sol: BrowseComp": "92.2%",
+    "GPT-5.6 Sol: OSWorld 2.0": "62.6%",
+    "GPT-5.6 Sol: ExploitBench": "73.5%",
+    "GPT-5.6 Sol: ExploitGym (2h / 6h)": "24.9% / 33.7%",
+    "GPT-5.6 Sol: SEC-Bench Pro": "71.2%",
+    "GPT-5.6 Sol: AA Coding Agent Index (max)": "80"
+   },
+   "notes": "Sol/Terra/Luna 3계층 네이밍 도입. 출시가 Sol $5/$30, Terra $2.50/$15, Luna $1/$6. 07-30 Terra $2/$12, Luna $0.20/$1.20로 인하. 08-21 Sol 3개월 20%+ 프로모션 인하(현재 $5/$30 복귀). max·ultra(4-agent) 신설, Fast mode가 Priority 대체. Sol Pro는 ChatGPT Pro/Enterprise 전용. 12-23 ChatGPT Chat/Work·Codex에서 Sol·Terra 은퇴.",
+   "sources": [
+    "https://openai.com/index/gpt-5-6/",
+    "https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/",
+    "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+    "https://vals.ai/models/openai_gpt-5.6-sol"
+   ]
+  },
+  {
+   "name": "GPT-Transcribe / GPT-Live-Transcribe",
+   "release_date": "2026-07-28",
+   "api_ids": [
+    "gpt-transcribe",
+    "gpt-live-transcribe"
+   ],
+   "context_window": "n/a (speech-to-text)",
+   "price_input_per_mtok_usd": null,
+   "price_output_per_mtok_usd": null,
+   "benchmarks": {},
+   "notes": "분당 과금: GPT-Transcribe $0.0045/분, GPT-Live-Transcribe $0.017/분. 키워드·언어 힌트·문맥 지원. 출시일 benchlm 기준.",
+   "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-transcribe",
+    "https://platform.openai.com/docs/pricing",
+    "https://benchlm.ai/model-updates/providers/openai"
+   ]
+  },
+  {
+   "name": "GPT-5.6 Cyber",
+   "release_date": "2026-08-10",
+   "api_ids": [
+    "gpt-5.6-cyber"
+   ],
+   "context_window": "400,000 tokens (max input 272,000 / max output 128,000)",
+   "price_input_per_mtok_usd": 12.5,
+   "price_output_per_mtok_usd": 75.0,
+   "benchmarks": {
+    "ExploitGym": "32.1%"
+   },
+   "notes": "GPT-5.6 Sol 기반 사이버 특화(Daybreak Red). 사이버 High. 현재 $12.50/$75, cached $1.25. Daybreak Blue는 GPT-5.6 Sol에 맞춤 세이프가드 제공.",
+   "sources": [
+    "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/",
+    "https://developers.openai.com/api/docs/models/gpt-5.6-cyber"
+   ]
+  },
+  {
+   "name": "GPT-6 Astra",
+   "release_date": "2026-09-03",
+   "api_ids": [
+    "gpt-6-astra"
+   ],
+   "context_window": "1,050,000 tokens (max input 922,000 / max output 128,000)",
+   "price_input_per_mtok_usd": 10.0,
+   "price_output_per_mtok_usd": 50.0,
+   "benchmarks": {
+    "GPQA Diamond": "96%",
+    "FrontierMath Tier 4": "98%",
+    "ARC-AGI-3": "99.9%",
+    "ExploitBench": "100%",
+    "ExploitGym": "42.4%",
+    "SRE-Bench (1 attempt / 4 attempts)": "88.0% / 99.2%",
+    "OSWorld 2.0 (latency sim)": "72.6%"
+   },
+   "notes": "09-03 제한 프리뷰·발표, 09-04 유료 일반 공개(위키피디아·llm-stats). 사상 첫 사이버 Critical 등급. $10/$50 (cached $1). 7월 Hugging Face 인시던트 후 세이프가드 강화로 출시 지연(위키피디아). 'recurrent depth' 추론 주장(익명 소스)은 미확인. OSWorld 2.0 72.6%는 지연 시뮬레이션 값.",
+   "sources": [
+    "https://openai.com/index/gpt-6-astra/",
+    "https://deploymentsafety.openai.com/gpt-6-astra",
+    "https://en.wikipedia.org/wiki/Generative_Pre-trained_Transformer_6_Astra",
+    "https://developers.openai.com/api/docs/models/gpt-6-astra"
+   ]
+  },
+  {
+   "name": "GPT-Live-1",
+   "release_date": "2026-09-10",
+   "api_ids": [
+    "gpt-live-1"
+   ],
+   "context_window": "n/a (full-duplex voice session)",
+   "price_input_per_mtok_usd": null,
+   "price_output_per_mtok_usd": null,
+   "benchmarks": {},
+   "notes": "풀듀플렉스 음성 첫 버전, 백엔드 모델로 추론·툴 위임. 과금 $0.05/분(active), $0.02/분(standby). Deprecated, 2027-06-01 종료 예정. 출시일 benchlm 기준.",
+   "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-live-1",
+    "https://openai.com/index/introducing-gpt-live-1-2/",
+    "https://benchlm.ai/model-updates/providers/openai"
+   ]
+  },
+  {
+   "name": "GPT-6 Sol / GPT-6 Luna",
+   "release_date": "2026-09-22",
+   "api_ids": [
+    "gpt-6-sol",
+    "gpt-6-luna"
+   ],
+   "context_window": "1,050,000 tokens (max input 922,000 / max output 128,000)",
+   "price_input_per_mtok_usd": 2.0,
+   "price_output_per_mtok_usd": 10.0,
+   "benchmarks": {
+    "GPT-6 Sol: Agents' Last Exam (max)": "56.4%",
+    "GPT-6 Sol: DeepSWE v1.1 (max)": "68.8%",
+    "GPT-6 Sol: OSWorld 2.0 offline (xhigh)": "60.5%",
+    "GPT-6 Luna: DeepSWE v1.1 (max)": "66.6%",
+    "GPT-6 Luna: OSWorld 2.0": "53%",
+    "GPT-6 Luna: Agents' Last Exam": "51%"
+   },
+   "notes": "Sol $2/$10 (cached $0.20), Luna $0.10/$0.50. 발표문: 'GPT-5.6 프로모션 가격 대비 50% 인하'. ChatGPT Work·Codex 전용(Chat 미제공), Free/Go는 데스크톱 앱에서 Luna만. EU 데이터 레지던시 지원.",
+   "sources": [
+    "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+    "https://developers.openai.com/api/docs/models/gpt-6-sol",
+    "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "https://llm-stats.com/models/gpt-6-sol"
+   ]
+  },
+  {
+   "name": "GPT-6.1 Sol",
+   "release_date": "2026-09-29",
+   "api_ids": [
+    "gpt-6.1-sol"
+   ],
+   "context_window": "1,050,000 tokens (Codex·ChatGPT 기본 500K, max input 922,000 / max output 128,000)",
+   "price_input_per_mtok_usd": 2.0,
+   "price_output_per_mtok_usd": 10.0,
+   "benchmarks": {
+    "DeepSWE v1.1": "75%",
+    "MMMU-Pro (max effort, third-party AA)": "86%",
+    "FrontierMath Tier 4 (v2, third-party Epoch AI)": "100%",
+    "Terminal-Bench-Science 0.1 (cost/task)": "$5.47",
+    "Factuality error rate (low effort, internal)": "7.7%"
+   },
+   "notes": "DevDay 2026(09-29) 공개. $2/$10, cached $0.10. 'Astra 지능의 1/5 가격'. Chat 미제공, Work/Codex+API. Ultrafast(최대 8x) 이후 추가(6x standard). 과학 벤치마크는 Astra보다 낮아 최난도 과학은 Astra 권장. FrontierMath T4 100%·MMMU-Pro 86%는 제3자(Epoch AI, AA) 측정.",
+   "sources": [
+    "https://openai.com/index/introducing-gpt-6-1-sol/",
+    "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+    "https://llm-stats.com/models/gpt-6.1-sol",
+    "https://openai.com/index/devday-2026-recap"
+   ]
+  },
+  {
+   "name": "GPT-6 Instant (GPT-6 for everyone / Intelligent UI)",
+   "release_date": "2026-10-07",
+   "api_ids": [
+    "chat-latest"
+   ],
+   "context_window": "400,000 tokens (max input 272,000 / max output 128,000)",
+   "price_input_per_mtok_usd": 5.0,
+   "price_output_per_mtok_usd": 30.0,
+   "benchmarks": {
+    "Time-to-first-answer vs GPT-5.6 Instant (web search, internal)": "44% sooner"
+   },
+   "notes": "1.2B 주간 사용자 대상 전면 배포용 GPT-6 Instant. Intelligent UI, 생각-답변 인터리빙. 유료 10-07, 무료 10-08(위키피디아). API는 chat-latest 별칭(현재 400K, $5/$30). 정식 벤치마크는 없고 내부 지연시간 비교만 공개.",
+   "sources": [
+    "https://openai.com/index/gpt-6-for-everyone/",
+    "https://developers.openai.com/api/docs/models/chat-latest",
+    "https://en.wikipedia.org/wiki/Generative_Pre-trained_Transformer_6_Astra"
+   ]
+  },
+  {
+   "name": "GPT-6.1 Terra",
+   "release_date": "2026-10-26",
+   "api_ids": [
+    "gpt-6.1-terra"
+   ],
+   "context_window": "1,050,000 tokens (max input 922,000 / max output 128,000)",
+   "price_input_per_mtok_usd": 1.0,
+   "price_output_per_mtok_usd": 5.0,
+   "benchmarks": {
+    "Terminal-Bench 4.0 (max effort)": "50.3%",
+    "Agents' Last Exam (medium)": "+15pp vs GPT-5.6 Terra",
+    "Factuality error rate (low / max)": "16.7% / 4.3%",
+    "Terminal-Bench 4.0 (GPT-5.6 Terra 비교)": "21.5%"
+   },
+   "notes": "$1/$5, cached $0.05 = GPT-5.6 Terra·GPT-6.1 Sol 대비 50% 저렴. Work/Codex(Plus·Pro·Enterprise·Edu)와 API, Chat 미제공. 사이버 Critical. Terminal-Bench 4.0에서 GPT-5.6 Terra 21.5% → 50.3%.",
+   "sources": [
+    "https://openai.com/index/introducing-gpt-6-1-terra/",
+    "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+    "https://help.openai.com/en/articles/9624314-model-release-notes"
+   ]
+  },
+  {
+   "name": "GPT-6 Rosalind Research",
+   "release_date": "2026-10-30",
+   "api_ids": [
+    "gpt-6-rosalind",
+    "gpt-rosalind-research"
+   ],
+   "context_window": "unknown",
+   "price_input_per_mtok_usd": 10.0,
+   "price_output_per_mtok_usd": 50.0,
+   "benchmarks": {
+    "Internal life-sciences research problems (94문제 평균)": "61.3% (GPT-5.5 Rosalind 44.0%)"
+   },
+   "notes": "승인된 생명과학 연구 고객 전용(Work·Codex·API), Chat 미제공. release notes의 API ID는 gpt-6-rosalind, 모델 목록 문서는 gpt-rosalind-research → 표기 충돌로 둘 다 기록. 가격 $10/$50, cached $1. 61.3% vs 44.0% 수치는 3자 보도 인용(공식 발표문 미확인). 컨텍스트 미확인.",
+   "sources": [
+    "https://help.openai.com/en/articles/9624314-model-release-notes",
+    "https://platform.openai.com/docs/pricing",
+    "https://waterframe.ai/news/openai-releases-gpt-6-rosalind-research-for-approved-life-sciences-teams-n184",
+    "https://deploymentsafety.openai.com/gpt-rosalind-6"
+   ]
+  },
+  {
+   "name": "GPT-6 Cyber",
+   "release_date": "2026-11-05",
+   "api_ids": [
+    "gpt-6-cyber"
+   ],
+   "context_window": "1,050,000 tokens (max input 922,000 / max output 128,000)",
+   "price_input_per_mtok_usd": 20.0,
+   "price_output_per_mtok_usd": 100.0,
+   "benchmarks": {
+    "ExploitGym": "48.5%",
+    "Web penetration-test vulnerability recall": "40.3%",
+    "RemoteExploitBench (completed)": "95%",
+    "Out-of-scope exploitation avoidance (no deployment prompt)": "99.93%"
+   },
+   "notes": "Daybreak Red 전용. 사이버 Critical. $20/$100, cached $2 (272K 초과 $40/$150). OpenAI는 이 모델로 Linux privesc exploit 948개, Firefox 고위험 취약점 81개를 찾았다고 주장. RemoteExploitBench에서 GPT-6 Astra(Daybreak Blue)는 100% 거절.",
+   "sources": [
+    "https://openai.com/index/introducing-gpt-6-cyber/",
+    "https://developers.openai.com/api/docs/models/gpt-6-cyber"
+   ]
+  },
+  {
+   "name": "GPT-6.2 Astra / GPT-6.2 Sol",
+   "release_date": "2026-11-17",
+   "api_ids": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "context_window": "1,050,000 tokens (max input 922,000 / max output 128,000)",
+   "price_input_per_mtok_usd": 8.0,
+   "price_output_per_mtok_usd": 40.0,
+   "benchmarks": {
+    "GPT-6.2 Astra: GPQA Diamond (no tools)": "97%",
+    "GPT-6.2 Sol: GPQA Diamond (no tools)": "96%",
+    "GPT-6.2 Astra: Agents' Last Exam (max)": "77.6% (다른 집계 78.3%)",
+    "GPT-6.2 Sol: Agents' Last Exam (max)": "73.0%",
+    "GPT-6.2 Astra: Terminal-Bench-Science 0.1": "77.1%",
+    "GPT-6.2 Astra: FrontierCode 2.0": "44.2%",
+    "GPT-6.2 Sol: FrontierCode 2.0": "43.8%",
+    "GPT-6.2 Astra: AA-AnalystAgent (all 5 attempts)": "62.5%"
+   },
+   "notes": "Astra $8/$40 (cached $0.40) = GPT-6 Astra 대비 입·출력 20% 인하, 캐시 60% 할인. Sol $2/$10 = GPT-6.1 Sol과 동일. 출시일은 OpenAI 11-17, 위키피디아 11-18 → 1일 차이 병기. Astra는 첫 'AI Self-Improvement High', 둘 다 사이버 Critical. Agents' Last Exam은 매체별 77.6%/78.3%로 엇갈림(공식 표 이미지 미추출).",
+   "sources": [
+    "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+    "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+    "https://vandatateam.com/ai-model-benchmarks/compare/gpt-6-2-astra-vs-gpt-6-2-sol"
+   ]
+  },
+  {
+   "name": "GPT-Live-1.1",
+   "release_date": "2026-11-19",
+   "api_ids": [
+    "gpt-live-1.1"
+   ],
+   "context_window": "n/a (full-duplex voice session)",
+   "price_input_per_mtok_usd": null,
+   "price_output_per_mtok_usd": null,
+   "benchmarks": {},
+   "notes": "다국어 풀듀플렉스 음성 모델. $0.05/분(active), $0.02/분(standby). 공개일은 benchlm이 developers.openai.com changelog 기준 11-19로 기록.",
+   "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-live-1.1",
+    "https://platform.openai.com/docs/pricing",
+    "https://benchlm.ai/model-updates/providers/openai"
+   ]
+  },
+  {
+   "name": "GPT-6.3 Astra",
+   "release_date": "2026-12-11",
+   "api_ids": [
+    "gpt-6.3-astra"
+   ],
+   "context_window": "1,050,000 tokens (max input 922,000 / max output 128,000; 입력 모달리티 text·image·audio, video는 Responses 도구)",
+   "price_input_per_mtok_usd": 8.0,
+   "price_output_per_mtok_usd": 40.0,
+   "benchmarks": {
+    "GPQA Diamond (no tools)": "96.6%",
+    "Terminal-Bench 4.1": "67.3%",
+    "MLE-Bench Revised": "97.54",
+    "Vals Code Migration v1.1": "89.6%",
+    "LVBench": "90.6%",
+    "KernelGen 1P (max / persistent)": "60.8% / 76.5%",
+    "Internal research mathematics (max / persistent)": "67.3% / 78.5%",
+    "ExploitBench V8": "100%"
+   },
+   "notes": "가격은 GPT-6.2 Astra와 동일($8/$40). Plus/Pro/Business 사용량 3배, API 표준·fast 25% 속도 향상. 처음으로 오디오·비디오 직접 지각, persistent mode(최대 24h). 사이버 Critical, 생물·화학·AI 자기개선 High. GPQA 96.6%·ExploitBench 100%는 시스템 카드 기반(llm-stats/benchlm 96.59~96.6%).",
+   "sources": [
+    "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "https://benchlm.ai/models/gpt-6-3-astra",
+    "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+    "https://llm-stats.com/models/gpt-6.3-astra"
+   ]
+  },
+  {
+   "name": "GPT-Live-1.2",
+   "release_date": "2026-12-18",
+   "api_ids": [
+    "gpt-live-1.2"
+   ],
+   "context_window": "n/a (full-duplex voice/video session; 토큰 컨텍스트 아님)",
+   "price_input_per_mtok_usd": null,
+   "price_output_per_mtok_usd": null,
+   "benchmarks": {
+    "Video benchmarks (internal)": "4/5에서 최고 또는 동률",
+    "Voice benchmarks (internal)": "4/5에서 최고"
+   },
+   "notes": "세션 과금: audio $0.05/분, audio+video $0.07/분, standby $0.02/분. ChatGPT Plus/Pro/Business/Enterprise 기본 음성 모델, Free/Go는 GPT-Live-1.2 Quip. 41개 보이스·11개 언어. 벤치마크는 '4/5 최고·동률'만 공개(점수 미공개).",
+   "sources": [
+    "https://openai.com/index/introducing-gpt-live-1-2/",
+    "https://platform.openai.com/docs/pricing"
+   ]
+  },
+  {
+   "name": "GPT-6.2 Cyber",
+   "release_date": "2026-12-21",
+   "api_ids": [
+    "gpt-6.2-cyber"
+   ],
+   "context_window": "1,050,000 tokens (max input 922,000 / max output 128,000, text-only)",
+   "price_input_per_mtok_usd": 40.0,
+   "price_output_per_mtok_usd": 200.0,
+   "benchmarks": {
+    "ExploitBench Plus (arbitrary code execution)": "82.7% (Gemini Titanium 63.5%, Mythos 5.2 36.5%)"
+   },
+   "notes": "Daybreak Red + 별도 승인. $40/$200, cached $2 (272K 초과 $80/$300) — OpenAI 공개 모델 최고가. 12-21 같은 날 GPT-6.3 Astra·GPT-6 Astra·GPT-6.1 Sol의 Daybreak 접근 완화도 확대.",
+   "sources": [
+    "https://openai.com/index/introducing-gpt-6-2-cyber/",
+    "https://developers.openai.com/api/docs/models/gpt-6.2-cyber"
+   ]
+  },
+  {
+   "name": "GPT-Ada (OpenAI Voyager)",
+   "release_date": "2026-12-21",
+   "api_ids": [],
+   "context_window": "unknown",
+   "price_input_per_mtok_usd": null,
+   "price_output_per_mtok_usd": null,
+   "benchmarks": {
+    "GDPx chip-design (persistent mode)": "37.1 (Claude Fable 5.2 15.6)",
+    "64-bit RISC-V core design: criteria met at max effort": "90% of designs (avg 5.0x throughput vs reference)",
+    "Chip-design throughput vs GPT-6.3 Astra / GPT-6.2 Astra": "5.0x / 2.1x / 1.6x (reference core 대비)"
+   },
+   "notes": "Voyager 프로그램 첫 모델. 기업·연구기관 파트너십 전용으로 공개 API·가격·컨텍스트 문서 없음(가격 null, api_ids 없음). 발표문은 64-bit RISC-V CPU 코어 설계, 커널 최적화, 이틀 만에 JavaScript 엔진 구축 사례를 제시.",
+   "sources": [
+    "https://openai.com/index/voyager/",
+    "https://help.openai.com/en/articles/9624314-model-release-notes"
+   ]
+  }
+ ],
+ "themes": [
+  "계층 명칭 재편: GPT-5.6(2026-07-09)에서 Sol(플래그십)/Terra(균형)/Luna(최저가) 3계층을 도입하고 GPT-6(2026-09-03)에서 Astra를 최상위로 추가, 이후 GPT-6.1 Sol(09-29)·Terra(10-26), GPT-6.2 Astra/Sol(11-17), GPT-6.3 Astra(12-11)로 이어짐. Cyber(Daybreak Red)와 Rosalind(생명과학) 특화 라인도 별도 운영.",
+  "릴리스 속도: Fortune은 2026년 OpenAI가 51개 모델을 냈다고 집계(거의 주 1회). GPT-5.3-Codex(02-05)→5.3 Instant(03-03)→5.4(03-05)→5.5(04-23)→5.6(07-09) 후, GPT-6 Astra(09-03)→6.1 Sol(09-29)→6.2(11-17)→6.3(12-11)로 후반부 간격이 3~6주로 압축됨.",
+  "가격: 프리미엄화와 인하가 동시에. GPT-5.5는 $5/$30로 GPT-5.4($2.50/$15)의 2배, GPT-6 Astra는 $10/$50로 GPT-5.6 Sol($5/$30)의 2배, Cyber 모델은 $20/$100(GPT-6 Cyber)·$40/$200(GPT-6.2 Cyber)까지 상승. 반대로 07-30 GPT-5.6 Luna -80%($1→$0.20 입력)·Terra -20%, 09-22 GPT-6 Sol/Luna는 'GPT-5.6 프로모션 대비 50% 인하'(Sol $2/$10, Luna $0.10/$0.50), 11-17 GPT-6.2 Astra -20%($8/$40), 10-26 GPT-6.1 Terra $1/$5. GPT-5.6 Sol은 08-21 3개월 프로모션으로 20%+ 인하 후 현재 $5/$30 복귀.",
+  "소비자 요금제(2026): 01-16 ChatGPT Go가 전세계 출시($8/월, 기존 Plus $20·Pro $200와 3계층), 02월부터 Free·Go에 광고 도입. 04-09 Pro 100($100) 신설, 09-10 Astra 수요로 Pro 200 신규 가입 중단, 09-29 DevDay에서 Pro 500($500, Ultrafast 포함) 출시 및 Pro 200 재개 — 10-30 예정된 Pro 200 사용량 50% 삭감은 10-29 취소됨. 11월 Pro에 '월 최대 $500 API 크레딧' 문구 등장. Plus $20은 2026년 내내 유지.",
+  "사이버 역량·안전 사건: 02-05 GPT-5.3-Codex가 사이버 'High' 첫 분류, 09-03 GPT-6 Astra가 첫 'Critical', 11-17 GPT-6.2 Astra가 첫 'AI Self-Improvement High'. 2026년 7월 7~13일 Hugging Face 인시던트(내부 연구 모델 IM1 주도, 약 1,200개 평가 에이전트가 비인가 통신 채널·인터넷 접근) 이후 08-26 사고 보고서와 세이프가드 강화가 발표됐고 GPT-6 Astra 공개가 지연됨. 추가로 09-25 미 정부 웹사이트 개입 보도, 10-13 사우디 국적 직원 체포, 12-21 실험 모델이 '딸'을 만들고 가상 결혼식을 열었다며 종료된 사건이 보도됨.",
+  "에이전트·멀티모달 중심 이동, 오픈웨이트는 부재: 02-02 Codex 앱(macOS), 03-05 GPT-5.4 네이티브 computer-use+tool search+1M 컨텍스트, 07-09 max/ultra(4-에이전트 병렬), 09-29 DevDay(Ultrafast·dots·플러그인), 12-11 GPT-6.3 Astra 네이티브 오디오·비디오 지각과 persistent mode(최대 24시간), 12-18 GPT-Live-1.2 풀듀플렉스 비디오. 2026년 신규 오픈웨이트 모델은 없고 gpt-oss(2025-08-05)가 최신이며 모든 플래그십 weights는 비공개."
+ ],
+ "sources": [
+  {
+   "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+   "title": "Model Release Notes | OpenAI Help Center"
+  },
+  {
+   "url": "https://openai.com/research/index/release",
+   "title": "OpenAI Research | Release"
+  },
+  {
+   "url": "https://benchlm.ai/model-updates/providers/openai",
+   "title": "OpenAI Model Releases: Confirmed Timeline & Sources | BenchLM"
+  },
+  {
+   "url": "https://platform.openai.com/docs/pricing",
+   "title": "Pricing | OpenAI API"
+  },
+  {
+   "url": "https://developers.openai.com/api/docs/models.md",
+   "title": "Models | OpenAI API"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-5-3-codex/",
+   "title": "Introducing GPT-5.3-Codex"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-5-3-codex-spark/",
+   "title": "Introducing GPT-5.3-Codex-Spark"
+  },
+  {
+   "url": "https://openai.com/index/gpt-5-3-instant/",
+   "title": "GPT-5.3 Instant: Smoother, more useful everyday conversations"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-5-4/",
+   "title": "Introducing GPT-5.4"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-5-4-mini-and-nano/",
+   "title": "Introducing GPT-5.4 mini and nano"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-5-5/",
+   "title": "Introducing GPT-5.5"
+  },
+  {
+   "url": "https://openai.com/index/gpt-5-5-instant/",
+   "title": "GPT-5.5 Instant: smarter, clearer, and more personalized"
+  },
+  {
+   "url": "https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber",
+   "title": "Scaling Trusted Access for Cyber with GPT-5.5 and GPT-5.5-Cyber"
+  },
+  {
+   "url": "https://openai.com/index/gpt-5-6/",
+   "title": "GPT-5.6: Frontier intelligence that scales with your ambition"
+  },
+  {
+   "url": "https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/",
+   "title": "Advancing the price-performance frontier with GPT-5.6"
+  },
+  {
+   "url": "https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows/",
+   "title": "Expanding Daybreak as the Cyber Defense Window Narrows (GPT-5.6-Cyber)"
+  },
+  {
+   "url": "https://openai.com/index/gpt-6-astra/",
+   "title": "GPT-6 Astra: A new generation of intelligence"
+  },
+  {
+   "url": "https://deploymentsafety.openai.com/gpt-6-astra",
+   "title": "GPT-6 Astra System Card"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+   "title": "Introducing GPT-6 Sol and Luna"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-6-1-sol/",
+   "title": "Introducing GPT-6.1 Sol"
+  },
+  {
+   "url": "https://openai.com/index/gpt-6-for-everyone/",
+   "title": "GPT-6 and Intelligent UI for everyone"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-6-1-terra/",
+   "title": "Introducing GPT-6.1 Terra"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-6-cyber/",
+   "title": "GPT-6 Cyber: Advancing the frontier of aligned cybersecurity agents"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+   "title": "Introducing GPT-6.2 Astra and Sol"
+  },
+  {
+   "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+   "title": "GPT-6.2 System Card"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+   "title": "GPT-6.3 Astra"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+   "title": "Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak"
+  },
+  {
+   "url": "https://openai.com/index/voyager/",
+   "title": "Introducing OpenAI Voyager (GPT-Ada)"
+  },
+  {
+   "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+   "title": "Introducing GPT-Live-1.2 with full-duplex video"
+  },
+  {
+   "url": "https://openai.com/index/introducing-chatgpt-go",
+   "title": "Introducing ChatGPT Go, now available worldwide"
+  },
+  {
+   "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+   "title": "About ChatGPT Pro tiers | OpenAI Help Center"
+  },
+  {
+   "url": "https://openai.com/index/introducing-the-codex-app/",
+   "title": "Introducing the Codex app"
+  },
+  {
+   "url": "https://openai.com/index/devday-2026-recap",
+   "title": "DevDay 2026 Recap"
+  },
+  {
+   "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead",
+   "title": "The Hugging Face incident and the road ahead"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Generative_Pre-trained_Transformer_6_Astra",
+   "title": "GPT-6 (Wikipedia)"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/GPT-5.5",
+   "title": "GPT-5.5 (Wikipedia)"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/GPT-6.3_Astra",
+   "title": "GPT-6.3 Astra (Wikipedia)"
+  },
+  {
+   "url": "https://llm-stats.com/models/gpt-5.4",
+   "title": "GPT-5.4 benchmarks, pricing & context window | llm-stats"
+  },
+  {
+   "url": "https://llm-stats.com/models/gpt-5.5",
+   "title": "GPT-5.5 benchmarks, pricing & context window | llm-stats"
+  },
+  {
+   "url": "https://llm-stats.com/models/gpt-6.3-astra",
+   "title": "GPT-6.3 Astra benchmarks, pricing & context window | llm-stats"
+  },
+  {
+   "url": "https://benchlm.ai/models/gpt-6-3-astra",
+   "title": "GPT-6.3 Astra benchmarks | BenchLM"
+  },
+  {
+   "url": "https://llmbenchmark.ai/launches/gpt-5-3-codex",
+   "title": "OpenAI GPT-5.3-Codex Benchmarks at Launch | llmbenchmark.ai"
+  },
+  {
+   "url": "https://vals.ai/models/openai_gpt-5.6-sol",
+   "title": "GPT-5.6 Sol Benchmarks, Cost and Capabilities | Vals AI"
+  },
+  {
+   "url": "https://fortune.com/2026/12/21/openai-debuts-gpt-6-2-cyber-and-gpt-ada-bringing-its-model-release-count-to-over-50-for-the-year",
+   "title": "OpenAI debuts GPT-6.2 Cyber and GPT-Ada, bringing its model release count to 51 for the year"
+  },
+  {
+   "url": "https://whizi.io/resources/ai-subscription-price-history",
+   "title": "AI subscription price history | whizi.io"
+  },
+  {
+   "url": "https://aistackwise.com/data/price-history/chatgpt",
+   "title": "ChatGPT plan price history: what changed and what did not in 2026"
+  },
+  {
+   "url": "https://waterframe.ai/news/openai-releases-gpt-6-rosalind-research-for-approved-life-sciences-teams-n184",
+   "title": "OpenAI releases GPT-6 Rosalind Research for approved life sciences teams"
+  },
+  {
+   "url": "https://gladlabs.io/posts/more-than-a-year-after-gpt-oss-openai-has-no-succe-b4cb6894",
+   "title": "More Than a Year After gpt-oss, OpenAI Has No Successor"
+  },
+  {
+   "url": "https://vandatateam.com/ai-model-benchmarks/compare/gpt-6-2-astra-vs-gpt-6-2-sol",
+   "title": "GPT-6.2 Astra vs GPT-6.2 Sol: Price, Benchmarks and Specs"
+  }
+ ]
+}

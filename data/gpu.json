@@ -1,0 +1,749 @@
+{
+ "chips": [
+  {
+   "name": "NVIDIA Rubin GPU (VR200)",
+   "vendor": "NVIDIA",
+   "date": "2026-01-05 CES / 2026-03-16 GTC 양산",
+   "type": "데이터센터 AI GPU",
+   "specs": {
+    "process": "TSMC 3nm(3자)",
+    "transistors": "336B",
+    "sms": 224,
+    "memory": "288GB HBM4",
+    "bandwidth": "22TB/s",
+    "nvfp4": "35PF dense/50PF sparse",
+    "nvlink": "NVLink 6 3.6TB/s",
+    "tdp": "2,300W(보도)"
+   },
+   "price_usd": "$55,000 (Morgan Stanley 추정)",
+   "notes": "GTC에서 Groq 3 LPU 포함 7칩으로 확장. TDP는 Tom's 보도.",
+   "sources": [
+    "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72",
+    "https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai",
+    "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-reportedly-boosts-vera-rubin-performance-to-ward-hyperscalers-off-amd-instinct-ai-accelerators-increased-boost-clocks-and-memory-bandwidth-pushes-power-demand-by-500-watts-to-2300-watts",
+    "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Kicks-Off-the-Next-Generation-of-AI-With-Rubin--Six-New-Chips-One-Incredible-AI-Supercomputer"
+   ]
+  },
+  {
+   "name": "NVIDIA Vera Rubin NVL72",
+   "vendor": "NVIDIA",
+   "date": "2026-01-05 발표 / 2026 Q3 FY27 출하",
+   "type": "랙스케일 GPU 시스템",
+   "specs": {
+    "config": "72 Rubin + 36 Vera",
+    "hbm4": "20.7TB, 1,400TB/s",
+    "nvfp4_inference": "3,600PF sparse",
+    "nvlink6": "216TB/s",
+    "cpu": "3,168 Olympus cores"
+   },
+   "price_usd": "약 $7.8M/rack (Morgan Stanley)",
+   "notes": "Blackwell 대비 토큰당 비용 1/10·MW당 토큰 10x 주장. Q3 FY27 약 $20B 기여.",
+   "sources": [
+    "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72",
+    "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece",
+    "https://investor.nvidia.com/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf"
+   ]
+  },
+  {
+   "name": "NVIDIA GB300 NVL72 (Blackwell Ultra)",
+   "vendor": "NVIDIA",
+   "date": "2025-03 발표 / 2026년 물량 확대",
+   "type": "랙스케일 GPU 시스템",
+   "specs": {
+    "config": "72 B300 + 36 Grace",
+    "memory": "288GB HBM3E/GPU",
+    "nvfp4": "15PF dense/GPU",
+    "rack_fp4": "1,080PF dense/1,440PF sparse",
+    "nvlink5": "130TB/s",
+    "power": "132~140kW"
+   },
+   "price_usd": "약 $4M/rack (Morgan Stanley 추정)",
+   "notes": "Hopper 대비 agentic AI 50x 주장(SemiAnalysis). B200은 8-GPU HGX 기준 FP4 144PF(희소)·1.4TB HBM3e.",
+   "sources": [
+    "https://www.nvidia.com/en-us/data-center/gb300-nvl72/",
+    "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era",
+    "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece",
+    "https://www.supermicro.com/en/products/rack/srs-gb300-nvl72",
+    "https://www.nvidia.com/en-us/data-center/hgx/"
+   ]
+  },
+  {
+   "name": "NVIDIA Groq 3 LPX",
+   "vendor": "NVIDIA(Groq 라이선스)",
+   "date": "2026-03 GTC / 2026-08-24 풀 프로덕션",
+   "type": "랙스케일 추론 가속기",
+   "specs": {
+    "lpu_rack": "256 LPU",
+    "sram": "128GB",
+    "scale_up": "640TB/s",
+    "bench": "3,400 tok/s (Gemma 4 31B, 100K ctx)"
+   },
+   "price_usd": null,
+   "notes": "Vera Rubin의 decode 담당, MW당 35x 주장. Nebius 첫 도입.",
+   "sources": [
+    "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Groq-3-LPX-Now-in-Full-Production-With-World-Class-Speed-for-Agentic-AI"
+   ]
+  },
+  {
+   "name": "NVIDIA DGX Spark (GB10)",
+   "vendor": "NVIDIA",
+   "date": "2026-10-23 64GB / 128GB $6,950",
+   "type": "데스크사이드 AI",
+   "specs": {
+    "soc": "GB10",
+    "memory": "128GB/64GB LPDDR5X",
+    "bandwidth": "273GB/s",
+    "fp4": "1PF(128GB)"
+   },
+   "price_usd": "$6,950(128GB) / $4,999(64GB)",
+   "notes": "메모리 대란으로 128GB 가격 약 75% 인상(출시가 $3,999).",
+   "sources": [
+    "https://www.nvidia.com/en-us/products/workstations/dgx-spark/",
+    "https://blogs.nvidia.com/blog/local-ai-dgx-spark-64gb-sync/",
+    "https://assets.theregister.com/2026/10/02/202611"
+   ]
+  },
+  {
+   "name": "NVIDIA Rubin CPX",
+   "vendor": "NVIDIA",
+   "date": "2025-09 발표 → 2026-03 GTC 제거",
+   "type": "prefill 전용 GPU(취소)",
+   "specs": {
+    "memory": "128GB GDDR7",
+    "nvfp4": "최대 30PF"
+   },
+   "price_usd": null,
+   "notes": "공식 취소 공지는 없고 보도 기준. decode는 Groq 3 LPX로 대체.",
+   "sources": [
+    "https://tech.yahoo.com/computing/articles/nvidia-removes-rubin-cpx-accelerators-100000327.html",
+    "https://videocardz.com/newz/nvidia-rubin-cpx-gpu-to-feature-128gb-gddr7-memory-launches-end-of-2026"
+   ]
+  },
+  {
+   "name": "NVIDIA RTX 50 SUPER / RTX 60",
+   "vendor": "NVIDIA",
+   "date": "2026년 미출시 (RTX 60은 2027~2028 지연)",
+   "type": "소비자용 GPU",
+   "specs": {
+    "status": "미출시·지연"
+   },
+   "price_usd": null,
+   "notes": "메모리 부족으로 RTX 50 SUPER 취소·RTX 50 생산 축소. RTX 5090 최저가 $6,000대(12월 집계).",
+   "sources": [
+    "https://www.theverge.com/tech/874439/nvidia-rtx-50-super-60-series-delay",
+    "https://www.tomshardware.com/pc-components/gpus/report-claims-nvidia-will-not-be-releasing-any-new-rtx-gaming-gpus-in-2026-rtx-60-series-likely-debuting-in-2028",
+    "https://aliteq.com/gpu-prices-dram-shortage-msi-30-percent-hike-2026"
+   ]
+  },
+  {
+   "name": "AMD Instinct MI455X",
+   "vendor": "AMD",
+   "date": "2026-07-23 Advancing AI",
+   "type": "데이터센터 AI GPU",
+   "specs": {
+    "process": "TSMC 2nm/3nm",
+    "transistors": "320B",
+    "memory": "432GB HBM4",
+    "bandwidth": "23.3TB/s",
+    "mxpf4": "40.3PF",
+    "fp8": "20.1PF",
+    "scale_up": "UALoE 3.6TB/s"
+   },
+   "price_usd": null,
+   "notes": "AMD 비교: Vera Rubin 대비 FP4 40 vs 35PF, HBM 432 vs 288GB.",
+   "sources": [
+    "https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html",
+    "https://www.amd.com/en/products/accelerators/instinct/mi400.html",
+    "https://www.amd.com/en/blogs/2026/amd-launches-helios-the-highest-performing-rackscale-ai-infrastructure-solution.html"
+   ]
+  },
+  {
+   "name": "AMD Helios",
+   "vendor": "AMD",
+   "date": "2026-07-23 발표 / 2026 Q4 램프",
+   "type": "랙스케일 GPU 시스템",
+   "specs": {
+    "config": "72 MI455X/MI450X + EPYC Venice",
+    "mxpf4": "2.9EF dense",
+    "hbm4": "31TB, 1.67PB/s",
+    "scale_up": "260TB/s",
+    "scale_out": "43TB/s",
+    "standard": "Open Rack Wide"
+   },
+   "price_usd": null,
+   "notes": "OpenAI·Meta·Microsoft·Anthropic·Oracle이 첫 랙 운영. OpenAI 6GW 중 첫 1GW가 MI450.",
+   "sources": [
+    "https://www.amd.com/en/blogs/2026/amd-launches-helios-the-highest-performing-rackscale-ai-infrastructure-solution.html",
+    "https://newsroom.amd.com/news/amd-reports-third-quarter-2026-earnings",
+    "https://ir.amd.com/news-events/press-releases/detail/1260/amd-and-openai-announce-strategic-partnership-to-deploy-6-gigawatts"
+   ]
+  },
+  {
+   "name": "AMD Instinct MI355X",
+   "vendor": "AMD",
+   "date": "2025-06-12 출시 / 2026년 판매 지속",
+   "type": "데이터센터 AI GPU",
+   "specs": {
+    "process": "TSMC 3nm/6nm",
+    "memory": "288GB HBM3E",
+    "bandwidth": "8TB/s",
+    "mxpf4": "10.1PF",
+    "fp8": "5PF",
+    "tdp": "1,400W"
+   },
+   "price_usd": null,
+   "notes": "AMD 3Q26 데이터센터 $8.5B(+97% y/y) 주력.",
+   "sources": [
+    "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html",
+    "https://newsroom.amd.com/news/amd-reports-third-quarter-2026-earnings"
+   ]
+  },
+  {
+   "name": "AMD Instinct MI430X",
+   "vendor": "AMD",
+   "date": "2026-07-23 발표 / 2027 출하(3자)",
+   "type": "HPC·소버린 AI GPU",
+   "specs": {
+    "memory": "432GB HBM4, 23.3TB/s",
+    "fp64": "288TFLOPS",
+    "fp4": "9.2PF"
+   },
+   "price_usd": null,
+   "notes": "EuroHPC LUMI-AI 채택.",
+   "sources": [
+    "https://www.amd.com/en/blogs/2026/exascale-was-the-beginning-amd-instinct--mi430x-gpus.html",
+    "https://newsroom.amd.com/news/aai-2026-mi400-instinct-update"
+   ]
+  },
+  {
+   "name": "Google TPU v7 (Ironwood/TPU7x)",
+   "vendor": "Google",
+   "date": "2026년 상용 서비스 중",
+   "type": "AI 가속기",
+   "specs": {
+    "chips_per_pod": 9216,
+    "fp8": "4,614TF/chip",
+    "hbm": "192GiB, 7,380GB/s",
+    "ici": "1,200GB/s"
+   },
+   "price_usd": null,
+   "notes": "TPU7x 문서 기준. 가격 비공개.",
+   "sources": [
+    "https://docs.cloud.google.com/tpu/docs/tpu7x"
+   ]
+  },
+  {
+   "name": "Google TPU 8t",
+   "vendor": "Google",
+   "date": "2026-04-22 발표 / 2026-12 미출시",
+   "type": "학습 특화",
+   "specs": {
+    "superpod": "9,600 chips, 121EF, 2PB HBM",
+    "numerics": "native FP4",
+    "host": "Axion",
+    "claimed": "Ironwood 대비 2.7x"
+   },
+   "price_usd": null,
+   "notes": "Virgo Network로 최대 100만 칩 논리 클러스터 주장. GA 'coming soon'.",
+   "sources": [
+    "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/",
+    "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+    "https://aiinfrainvestor.com/en/research/google-tpu-8t-8i-availability-ironwood-pricing"
+   ]
+  },
+  {
+   "name": "Google TPU 8i / 8i Max / 8tx",
+   "vendor": "Google",
+   "date": "2026-04-22 (8i) / 2026-11-09 (8i Max·8tx)",
+   "type": "추론 특화",
+   "specs": {
+    "hbm": "288GB",
+    "sram": "384MB",
+    "ici": "19.2Tb/s",
+    "boardfly": "1,152 chips",
+    "8i_Max": "칩 2개 단일 패키지, 2x compute·SRAM·HBM BW",
+    "8tx": "기밀 추론, AMD EPYC host"
+   },
+   "price_usd": null,
+   "notes": "8i: 성능/달러 +80% 주장. 8i Max·8tx는 스펙·가격·출시일 미공개.",
+   "sources": [
+    "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/",
+    "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+    "https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max"
+   ]
+  },
+  {
+   "name": "AWS Trainium3",
+   "vendor": "AWS",
+   "date": "2025-12-02 GA / 2026년 확대",
+   "type": "학습·추론 가속기",
+   "specs": {
+    "process": "3nm",
+    "hbm": "144GB HBM3e, 4.9TB/s",
+    "ultraserver": "144 chips, 362PF MXFP8",
+    "interconnect": "2TB/s per chip",
+    "claimed": "Trn2 대비 4.4x"
+   },
+   "price_usd": null,
+   "notes": "Bedrock에서 Trainium2 대비 최대 3x. 칩 단가 비공개.",
+   "sources": [
+    "https://aws.amazon.com/ec2/instance-types/trn3/",
+    "https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers"
+   ]
+  },
+  {
+   "name": "AWS Trainium4",
+   "vendor": "AWS",
+   "date": "2026-12 re:Invent 공개 / 2027 H2",
+   "type": "학습·추론 가속기",
+   "specs": {
+    "numerics": "4-bit CPTC(유효 정밀도 98% 주장)",
+    "availability": "2027 H2"
+   },
+   "price_usd": null,
+   "notes": "Trainium3 SR(SRAM decode) 변형 언급.",
+   "sources": [
+    "https://assets.theregister.com/2026/12/01/202620",
+    "https://amazon.science/blog/aws-trainium4-delivers-the-full-value-of-4-bit-ai-with-almost-nothing-wasted"
+   ]
+  },
+  {
+   "name": "Microsoft Azure Maia 200",
+   "vendor": "Microsoft",
+   "date": "2026-01-26 / 2026 프로덕션",
+   "type": "추론 특화",
+   "specs": {
+    "process": "TSMC 3nm",
+    "hbm": "216GB HBM3e, 7TB/s",
+    "sram": "272MB",
+    "fp4": ">10PF",
+    "tdp": "750W",
+    "scale_up": "2.8TB/s"
+   },
+   "price_usd": null,
+   "notes": "Copilot 등 프로덕션. 성능/달러 +30% 주장(자사).",
+   "sources": [
+    "https://blogs.microsoft.com/blog/2026/01/26/maia-200-the-ai-accelerator-built-for-inference/"
+   ]
+  },
+  {
+   "name": "Microsoft Azure Maia 300",
+   "vendor": "Microsoft",
+   "date": "2026-10-12 / 2027 프로덕션",
+   "type": "추론 특화",
+   "specs": {
+    "process": "TSMC N2P",
+    "hbm": "288GB HBM4, 18TB/s",
+    "tdp": "950W",
+    "rack": "96 accel, 167kW",
+    "claimed": "GPU 대비 tokens/MW +40%, 랙 7x"
+   },
+   "price_usd": null,
+   "notes": "2027년 멀티기가와트 배포 목표.",
+   "sources": [
+    "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments"
+   ]
+  },
+  {
+   "name": "Meta MTIA 300·400·450·500",
+   "vendor": "Meta",
+   "date": "2026-03-11 공개 (450·500은 2027)",
+   "type": "추론·R&R 가속기",
+   "specs": {
+    "scale_up": "MTIA 400 랙 72 accel",
+    "roadmap": "450 2027초, 500 2027",
+    "claimed": "300→500 HBM BW 4.5x, FLOPS 25x"
+   },
+   "price_usd": null,
+   "notes": "300은 R&R 학습 프로덕션, 400은 랩 테스트 완료. Broadcom 공동개발.",
+   "sources": [
+    "https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions",
+    "https://about.fb.com/news/2026/04/meta-partners-with-broadcom-to-co-develop-custom-ai-silicon"
+   ]
+  },
+  {
+   "name": "Tesla Dojo 3 (D3)",
+   "vendor": "Tesla",
+   "date": "2026-01 재개 / AI5 2026-04 테이프아웃",
+   "type": "자체 AI 학습 칩",
+   "specs": {
+    "status": "재개, 'space-based AI compute'"
+   },
+   "price_usd": null,
+   "notes": "2025-08 팀 해체 후 재개. 2026년 상용 학습 클러스터 출하 미확인.",
+   "sources": [
+    "https://techcrunch.com/2026/01/20/elon-musk-says-teslas-restarted-dojo3-will-be-for-space-based-ai-compute",
+    "https://electrek.co/2026/04/15/tesla-ai5-chip-taped-out-musk-ai6-dojo3"
+   ]
+  },
+  {
+   "name": "Cerebras WSE-3 / CS-3",
+   "vendor": "Cerebras",
+   "date": "2026-05-14 IPO / CS-5 2027",
+   "type": "웨이퍼스케일 가속기",
+   "specs": {
+    "ipo": "$185/주, $5.55B 조달, 첫날 +68%, 시총 ~$95B",
+    "q3_2026": "GAAP $210.8M, Core $230.9M"
+   },
+   "price_usd": null,
+   "notes": "백로그 $26.1B(3자). CS-5는 2027년.",
+   "sources": [
+    "https://www.cnbc.com/2026/05/14/cerebras-cbrs-stock-trade-nasdaq-ipo.html",
+    "https://www.reuters.com/legal/government/cerebras-prices-ipo-185-per-share-raise-555-billion-sources-say-2026-05-13",
+    "https://cerebras.gcs-web.com/node/7746/pdf"
+   ]
+  },
+  {
+   "name": "SambaNova SN40L (RDU)",
+   "vendor": "SambaNova",
+   "date": "2026-07-08 $1B 조달",
+   "type": "데이터플로우 가속기",
+   "specs": {
+    "architecture": "RDU"
+   },
+   "price_usd": null,
+   "notes": "$11B 밸류에이션(General Atlantic 주도).",
+   "sources": [
+    "https://techcrunch.com/2026/07/08/sambanova-draws-1b-at-11b-valuation-in-series-f-first-close"
+   ]
+  },
+  {
+   "name": "Huawei Ascend 950PR / Atlas 350",
+   "vendor": "Huawei",
+   "date": "2026-03-20",
+   "type": "AI 추론 가속기",
+   "specs": {
+    "fp4": "1.56PF(H20의 2.8x)",
+    "memory": "112GB HiBL 1.0",
+    "bandwidth": "1.4TB/s",
+    "power": "600W"
+   },
+   "price_usd": null,
+   "notes": "자체 HBM 첫 적용. 로드맵 950DT Q4 2026→960 Q4 2027→970 Q4 2028.",
+   "sources": [
+    "https://www.trendforce.com/news/2026/03/23/news-huawei-debuts-atlas-350-on-ascend-950pr-with-in-house-hbm-touting-2-8x-h20-performance"
+   ]
+  },
+  {
+   "name": "Huawei Atlas 950 SuperPoD (950DT)",
+   "vendor": "Huawei",
+   "date": "2026-07-17 WAIC 실물 공개",
+   "type": "슈퍼노드",
+   "specs": {
+    "chips_max": 8192,
+    "fp8": "8EF",
+    "fp4": "16EF",
+    "memory": "1,152TB"
+   },
+   "price_usd": null,
+   "notes": "중국 매체 기준. 2026-11-30부터 해외 임대 개시.",
+   "sources": [
+    "https://finance.sina.com.cn/tech/discovery/2026-07-14/doc-inihsita5691388.shtml",
+    "https://www.theregister.com/off-prem/2026/12/02/huawei-cloud-starts-renting-its-flagship-gpu-clusters-to-the-world/"
+   ]
+  },
+  {
+   "name": "Cambricon (思元/Siyuan)",
+   "vendor": "Cambricon",
+   "date": "2026-10-23 3Q26 실적",
+   "type": "AI 가속기(회사 단위)",
+   "specs": {
+    "q3_revenue": "RMB 3.531B(+104.5%)",
+    "q3_profit": "RMB 1.404B(+147.7%)",
+    "china_share": "5%(IDC)"
+   },
+   "price_usd": null,
+   "notes": "컨센서스 40%+ 하회(공급·메모리 제약). 칩별 스펙 미확인.",
+   "sources": [
+    "https://www.scmp.com/tech/tech-trends/article/3371959/cambricons-third-quarter-profit-surges-148-us210m-amid-push-replace-nvidia-chips",
+    "https://finance.yahoo.com/technology/ai/articles/nvidias-china-ai-chip-share-023259440.html"
+   ]
+  },
+  {
+   "name": "Moore Threads MTT S5000",
+   "vendor": "Moore Threads",
+   "date": "2026-12-06 2만장 납품 공시",
+   "type": "데이터센터 GPU",
+   "specs": {
+    "cluster": "20,000 MTT S5000"
+   },
+   "price_usd": null,
+   "notes": "단일 클러스터 설치·전원 인가 완료. 칩 스펙 미확인.",
+   "sources": [
+    "https://www.scmp.com/tech/tech-war/article/3377076/moore-threads-jumps-record-20000-gpu-cluster-goes-live-defying-lock-expiry"
+   ]
+  },
+  {
+   "name": "Biren GPU (BR 시리즈)",
+   "vendor": "Biren Technology",
+   "date": "2026-01-02 홍콩 IPO",
+   "type": "데이터센터 GPU(회사 단위)",
+   "specs": {
+    "ipo": "첫날 +82%, 청약 2,347배"
+   },
+   "price_usd": null,
+   "notes": "제품 스펙·출하량 미확인.",
+   "sources": [
+    "https://www.reuters.com/world/asia-pacific/china-ai-chipmaker-biren-surges-82-hong-kong-debut-kicking-off-2026-listings-2026-01-02"
+   ]
+  },
+  {
+   "name": "MetaX C588",
+   "vendor": "MetaX",
+   "date": "2026",
+   "type": "GPGPU",
+   "specs": {
+    "memory": "128GB(3자)",
+    "interconnect": "MetaXLink"
+   },
+   "price_usd": null,
+   "notes": "상세 스펙·출하량 미확인.",
+   "sources": [
+    "https://metax-tech.com/en/goods/prod.html?cid=107&id=67"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "NVIDIA Kicks Off the Next Generation of AI With Rubin — Six New Chips, One Incredible AI Supercomputer (CES 2026)",
+   "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Kicks-Off-the-Next-Generation-of-AI-With-Rubin--Six-New-Chips-One-Incredible-AI-Supercomputer"
+  },
+  {
+   "title": "NVIDIA Vera Rubin Opens Agentic AI Frontier (GTC 2026)",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform"
+  },
+  {
+   "title": "NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm"
+  },
+  {
+   "title": "NVIDIA Announces Financial Results for First Quarter Fiscal 2027",
+   "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2027"
+  },
+  {
+   "title": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+  },
+  {
+   "title": "NVDA F3Q27 Quarterly Presentation",
+   "url": "https://investor.nvidia.com/files/doc_financials/2027/Q327/NVDA-F3Q27-Quarterly-Presentation.pdf"
+  },
+  {
+   "title": "NVIDIA Groq 3 LPX Now in Full Production With World-Class Speed for Agentic AI",
+   "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Groq-3-LPX-Now-in-Full-Production-With-World-Class-Speed-for-Agentic-AI"
+  },
+  {
+   "title": "NVIDIA Vera Rubin NVL72 제품 페이지",
+   "url": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72"
+  },
+  {
+   "title": "NVIDIA GB300 NVL72 제품 페이지",
+   "url": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/"
+  },
+  {
+   "title": "NVIDIA HGX Platform 스펙",
+   "url": "https://www.nvidia.com/en-us/data-center/hgx/"
+  },
+  {
+   "title": "NVIDIA DGX Spark 제품 페이지",
+   "url": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/"
+  },
+  {
+   "title": "Nvidia's memory costs soar 485%, latest AI systems now cost $7.8 million to build",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece"
+  },
+  {
+   "title": "Nvidia reportedly boosts Vera Rubin performance... power demand up 500 watts to 2300 watts",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-reportedly-boosts-vera-rubin-performance-to-ward-hyperscalers-off-amd-instinct-ai-accelerators-increased-boost-clocks-and-memory-bandwidth-pushes-power-demand-by-500-watts-to-2300-watts"
+  },
+  {
+   "title": "Nvidia's RTX 50-series Super refresh is delayed, and the RTX 60-series might miss 2027",
+   "url": "https://www.theverge.com/tech/874439/nvidia-rtx-50-super-60-series-delay"
+  },
+  {
+   "title": "AMD Instinct MI455X GPU 스펙",
+   "url": "https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html"
+  },
+  {
+   "title": "AMD Launches Helios: The Highest Performing Rackscale AI Infrastructure Solution",
+   "url": "https://www.amd.com/en/blogs/2026/amd-launches-helios-the-highest-performing-rackscale-ai-infrastructure-solution.html"
+  },
+  {
+   "title": "AMD Reports Third Quarter 2026 Financial Results",
+   "url": "https://newsroom.amd.com/news/amd-reports-third-quarter-2026-earnings"
+  },
+  {
+   "title": "AMD and OpenAI Announce Strategic Partnership to Deploy 6 Gigawatts of AMD GPUs",
+   "url": "https://ir.amd.com/news-events/press-releases/detail/1260/amd-and-openai-announce-strategic-partnership-to-deploy-6-gigawatts"
+  },
+  {
+   "title": "AMD Instinct MI355X GPU 스펙",
+   "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html"
+  },
+  {
+   "title": "Exascale Was the Beginning: AMD Instinct MI430X GPUs",
+   "url": "https://www.amd.com/en/blogs/2026/exascale-was-the-beginning-amd-instinct--mi430x-gpus.html"
+  },
+  {
+   "title": "TPU7x (Ironwood) 아키텍처 문서",
+   "url": "https://docs.cloud.google.com/tpu/docs/tpu7x"
+  },
+  {
+   "title": "Our eighth generation TPUs: two chips for the agentic era",
+   "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/"
+  },
+  {
+   "title": "Inside the eighth-generation TPU: An architecture deep dive",
+   "url": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive"
+  },
+  {
+   "title": "Our newest TPUs: 8tx and 8i Max, built for the agentic era",
+   "url": "https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max"
+  },
+  {
+   "title": "Google TPU 8t and 8i Availability, and Ironwood Pricing",
+   "url": "https://aiinfrainvestor.com/en/research/google-tpu-8t-8i-availability-ironwood-pricing"
+  },
+  {
+   "title": "Amazon EC2 Trn3 UltraServers",
+   "url": "https://aws.amazon.com/ec2/instance-types/trn3/"
+  },
+  {
+   "title": "The Trainium4 choo-choo is still rolling down the track",
+   "url": "https://assets.theregister.com/2026/12/01/202620"
+  },
+  {
+   "title": "Maia 200: The AI accelerator built for inference",
+   "url": "https://blogs.microsoft.com/blog/2026/01/26/maia-200-the-ai-accelerator-built-for-inference/"
+  },
+  {
+   "title": "Microsoft to expand Azure Maia system to multi-gigawatt deployments",
+   "url": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments"
+  },
+  {
+   "title": "Four MTIA Chips in Two Years: Scaling AI Experiences for Billions",
+   "url": "https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions"
+  },
+  {
+   "title": "Cerebras Systems Delivers Record Revenue in Third Quarter 2026",
+   "url": "https://cerebras.gcs-web.com/node/7746/pdf"
+  },
+  {
+   "title": "Huawei Debuts Atlas 350 on Ascend 950PR with In-house HBM, Touting 2.8X H20 Performance",
+   "url": "https://www.trendforce.com/news/2026/03/23/news-huawei-debuts-atlas-350-on-ascend-950pr-with-in-house-hbm-touting-2-8x-h20-performance"
+  },
+  {
+   "title": "华为昇腾Atlas 950 SuperPoD将亮相WAIC (8192卡, 8 EF FP8)",
+   "url": "https://finance.sina.com.cn/tech/discovery/2026-07-14/doc-inihsita5691388.shtml"
+  },
+  {
+   "title": "Nvidia's China AI-chip share falls as Huawei closes gap (IDC report)",
+   "url": "https://finance.yahoo.com/technology/ai/articles/nvidias-china-ai-chip-share-023259440.html"
+  },
+  {
+   "title": "US approves Nvidia H200 chip exports to China with some conditions",
+   "url": "https://www.reuters.com/world/asia-pacific/us-eases-regulations-nvidia-h200-chip-exports-china-2026-01-13/"
+  },
+  {
+   "title": "Commerce approved sales of more than 879,000 AI chips to Chinese companies",
+   "url": "https://www.cnbc.com/2026/11/19/nvidia-amd-china-chip-sales-congress.html"
+  },
+  {
+   "title": "HBM4 Mass Production Delayed to End of 1Q26",
+   "url": "https://www.trendforce.com/presscenter/news/20260108-12869.html"
+  },
+  {
+   "title": "AI Server Demand Sustains Memory Contract Price Increases in 4Q26",
+   "url": "https://www.trendforce.com/presscenter/news/20260930-13258.html"
+  },
+  {
+   "title": "TSMC CoWoS Supply-Demand Gap Reportedly Seen Narrowing from 20% to 10% by End-2026",
+   "url": "https://www.trendforce.com/news/2026/06/15/news-tsmc-cowos-supply-demand-gap-reportedly-seen-narrowing-from-20-to-10-by-end-2026-as-capacity-expands"
+  },
+  {
+   "title": "TSMC Reportedly Eyes 20% CoWoS Price Hike",
+   "url": "https://www.trendforce.com/news/2026/10/27/news-tsmc-reportedly-eyes-20-cowos-price-hike-skips-equipment-price-renegotiations-amid-ai-demand-surge"
+  },
+  {
+   "title": "TSMC 2nm Technology (N2 volume production in 4Q25)",
+   "url": "https://www.tsmc.com/english/dedicatedFoundry/technology/logic/l_2nm"
+  },
+  {
+   "title": "Samsung nears 60% 2nm yield, targets big tech with Tesla springboard",
+   "url": "https://biz.chosun.com/en/en-it/2026/09/29/ZW6ADYGYAFGAXNE6Z6DEAHGNSA"
+  },
+  {
+   "title": "Nvidia's Supply Commitments Surge to $390B",
+   "url": "https://www.wsj.com/livecoverage/nvidia-earnings-stock-market-news-11-17-2026/card/nvidia-s-supply-commitments-surge-2FDhz5ADcc2ZBLAGV7T1"
+  },
+  {
+   "title": "Nvidia GTC 2026: CEO Jensen Huang sees $1 trillion in orders for Blackwell and Vera Rubin through '27",
+   "url": "https://www.cnbc.com/2026/03/16/nvidia-gtc-2026-ceo-jensen-huang-keynote-blackwell-vera-rubin.html"
+  },
+  {
+   "title": "NVIDIA Announces CEO Transition",
+   "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-CEO-Transition"
+  },
+  {
+   "title": "Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%",
+   "url": "https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html"
+  },
+  {
+   "title": "NVIDIA CUDA 13.5 Brings NVIDIA Vera Rubin GA Support",
+   "url": "https://developer.nvidia.com/blog/nvidia-cuda-13-5-brings-nvidia-vera-rubin-ga-support"
+  },
+  {
+   "title": "AMD ROCm 10: Bringing ROCm.AI's AI-Native Developer Experiences to AMD Platforms",
+   "url": "https://newsroom.amd.com/news/rocm-10-software-ai-native-developer-experiences"
+  },
+  {
+   "title": "Transcript: NVIDIA GTC 2026 Keynote with Jensen Huang",
+   "url": "https://www.nvidia.com/gtc/keynote/transcript.md"
+  },
+  {
+   "title": "Nvidia removes Rubin CPX accelerators from its roadmap",
+   "url": "https://tech.yahoo.com/computing/articles/nvidia-removes-rubin-cpx-accelerators-100000327.html"
+  },
+  {
+   "title": "Will GPU Prices Go Down? Not Soon, RTX 5090 at $6,995 vs $1,999 (Dec 2026)",
+   "url": "https://aliteq.com/gpu-prices-dram-shortage-msi-30-percent-hike-2026"
+  },
+  {
+   "title": "Moore Threads jumps as record 20,000-GPU cluster goes live",
+   "url": "https://www.scmp.com/tech/tech-war/article/3377076/moore-threads-jumps-record-20000-gpu-cluster-goes-live-defying-lock-expiry"
+  },
+  {
+   "title": "Cambricon's third quarter profit surges 148% to US$210m",
+   "url": "https://www.scmp.com/tech/tech-trends/article/3371959/cambricons-third-quarter-profit-surges-148-us210m-amid-push-replace-nvidia-chips"
+  },
+  {
+   "title": "Cerebras pops 68% in Nasdaq debut, pushing the AI chipmaker's market cap to $95 billion",
+   "url": "https://www.cnbc.com/2026/05/14/cerebras-cbrs-stock-trade-nasdaq-ipo.html"
+  },
+  {
+   "title": "AI chip maker SambaNova raises $1B at $11B valuation",
+   "url": "https://techcrunch.com/2026/07/08/sambanova-draws-1b-at-11b-valuation-in-series-f-first-close"
+  },
+  {
+   "title": "Samsung Ships Industry-First Commercial HBM4",
+   "url": "https://news.samsungsemiconductor.com/global/samsung-ships-industry-first-commercial-hbm4"
+  },
+  {
+   "title": "TrendForce HBM4 Price Verdict: $3.00 to $5.50 per Gb in 2027",
+   "url": "https://vlsi.kr/en/trendforce-hbm4-price-verdict-en"
+  }
+ ],
+ "trends": [
+  "추론 중심 전환과 칩 분화: AMD는 워크로드 비중이 2024년 훈련 60%→2026년 40%, 추론 40%→60%로 역전된다고 제시(https://www.amd.com/en/blogs/2026/amd-launches-helios-the-highest-performing-rackscale-ai-infrastructure-solution.html). Google은 TPU 8t(학습)·8i(추론)로 분리(https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/), Microsoft는 Maia 200을 추론 전용으로 명시(https://blogs.microsoft.com/blog/2026/01/26/maia-200-the-ai-accelerator-built-for-inference/).",
+  "FP4가 기본 정밀도로: NVFP4(Rubin 35PF dense), MXFP4(MI455X 40.3PF), TPU 8t native FP4, Maia 200 10+PF FP4, Trainium4 4-bit CPTC(유효 정밀도 98% 주장), Ascend 950PR 1.56PF FP4. 저정밀도로 HBM 대역폭·용량 병목을 우회(https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era, https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html).",
+  "Disaggregated inference 제품화: NVIDIA는 context 전용 Rubin CPX를 GTC 2026에서 제거하고 Groq 3 LPX(256 LPU, 128GB SRAM, 640TB/s)로 decode를 분리, BlueField-4 STX를 KV-cache 스토리지 티어로 추가(https://tech.yahoo.com/computing/articles/nvidia-removes-rubin-cpx-accelerators-100000327.html, https://nvidianews.nvidia.com/news/nvidia-vera-rubin-platform).",
+  "랙스케일·전력이 경쟁 단위: NVL72(NVLink 6 216TB/s, 20.7TB HBM4), Helios(72 GPU, 260TB/s scale-up, ORW), Maia 300 랙 96가속기·167kW, Trainium3 UltraServer 144칩, TPU 슈퍼팟 9,600칩, Atlas 950 8,192카드. Rubin GPU 2,300W(보도), GB300 랙 132~140kW. Google은 '전력이 병목'이라고 명시(https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72, https://www.amd.com/en/blogs/2026/amd-launches-helios-the-highest-performing-rackscale-ai-infrastructure-solution.html, https://www.supermicro.com/en/products/rack/srs-gb300-nvl72).",
+  "소프트웨어 해자: CUDA 20주년과 CUDA 13.5의 Vera Rubin GA 지원(2026-10), AMD ROCm 10·10.1(10/5)·10.2(11/18), Maia SDK의 Triton 컴파일러, TPU의 PyTorch 네이티브 지원 확대(https://www.nvidia.com/gtc/keynote/transcript.md, https://developer.nvidia.com/blog/nvidia-cuda-13-5-brings-nvidia-vera-rubin-ga-support, https://newsroom.amd.com/news/rocm-10-software-ai-native-developer-experiences).",
+  "수출통제·중국: 2026-01-13 H200 대중 수출 조건부 허용(미국 판매량 50% 상한, 25% 수수료), 중국 주문 200만장 초과·약 $27,000/장. 그러나 베이징 승인 지연으로 NVIDIA는 H200 대중 출하 중단, Q3 FY27 중국·홍콩 매출 비중 9.5%. 하원 문서 기준 2025-12~2026-05 340만건 요청 중 87.9만장 승인(https://www.reuters.com/world/asia-pacific/us-eases-regulations-nvidia-h200-chip-exports-china-2026-01-13/, https://www.cnbc.com/2026/11/19/nvidia-amd-china-chip-sales-congress.html).",
+  "중국 점유율 재편: IDC 기준 2026 상반기 중국 AI 가속기 2.008M장 중 NVIDIA 34%(678K, -44%), Huawei 28%(572K), T-Head 7%, Cambricon 5%. GPU 출하 -26%, 비GPU +80%로 역전. Ascend 950PR·Atlas 950(8,192카드), Moore Threads 2만장 클러스터, Biren IPO 등 국산화 가속(https://finance.yahoo.com/technology/ai/articles/nvidias-china-ai-chip-share-023259440.html, https://www.scmp.com/tech/tech-war/article/3377076/moore-threads-jumps-record-20000-gpu-cluster-goes-live-defying-lock-expiry).",
+  "메모리·패키징·파운드리 병목: HBM4 양산이 1Q26 말~2Q26 초로 지연, Samsung 2026-02-12 첫 HBM4 양산. HBM4 $2.05/Gb(2026)→$3.00~5.50/Gb(2027), HBM ASP 2027 +122%, 4Q26 DRAM 계약가 +10~15% QoQ. CoWoS 2026년 월 120~140K, 수급갭 20%→10%, 10~20% 가격 인상 검토, TSMC 웨이퍼 가격 2027년 1월 +3~6%, N2 4Q25 양산·연말 월 100K 목표, SF2 수율 ~60%(https://www.trendforce.com/presscenter/news/20260108-12869.html, https://www.trendforce.com/news/2026/06/15/news-tsmc-cowos-supply-demand-gap-reportedly-seen-narrowing-from-20-to-10-by-end-2026-as-capacity-expands, https://www.trendforce.com/presscenter/news/20260930-13258.html, https://www.tsmc.com/english/dedicatedFoundry/technology/logic/l_2nm, https://biz.chosun.com/en/en-it/2026/09/29/ZW6ADYGYAFGAXNE6Z6DEAHGNSA).",
+  "GPU 가격·공급: VR200 NVL72 원가 약 $7.8M(GB300 약 $4M), 메모리 비중 25%. RTX 50 SUPER 취소·RTX 50 생산 축소·RTX 60 지연, RTX 5090 최저가 $6,000대(MSRP $1,999). NVIDIA 공급약정 $279B→$390B(주로 메모리), 재고·선구매 경쟁 심화(https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece, https://www.theverge.com/tech/874439/nvidia-rtx-50-super-60-series-delay, https://www.wsj.com/livecoverage/nvidia-earnings-stock-market-news-11-17-2026/card/nvidia-s-supply-commitments-surge-2FDhz5ADcc2ZBLAGV7T1).",
+  "실적·거버넌스: NVIDIA FY26 $215.9B(+65%), Q1 FY27 $81.6B, Q3 FY27 $115.8B(+103%, DC $107.6B), Q4 가이드 $130B, GTC에서 Blackwell+Rubin 누적 주문 $1T 언급. 2026-11-12 Huang 사임→Kress 임시 CEO→11-23 복귀(주가 +31%). AMD 3Q26 $13.4B·DC $8.5B(+97%)에 Helios 램프, Q4 가이드 $17B(https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm, https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027, https://www.cnbc.com/2026/03/16/nvidia-gtc-2026-ceo-jensen-huang-keynote-blackwell-vera-rubin.html, https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-CEO-Transition, https://newsroom.amd.com/news/amd-reports-third-quarter-2026-earnings).",
+  "경쟁·로드맵: Google TPU 고객 약 100개사, Meta-Broadcom 공동개발, Cerebras IPO($95B)·SambaNova $11B에도 NVIDIA가 추론 스택(Groq)을 흡수. 2026년 발표 차세대 제품 출하는 대부분 2027~2028년: Rubin Ultra·Rubin HPC(2028)·Feynman(2028~29), MI430X(2027), Trainium4(2027 H2), CS-5(2027), Ascend 960(2027 Q4)(https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max, https://about.fb.com/news/2026/04/meta-partners-with-broadcom-to-co-develop-custom-ai-silicon, https://www.cnbc.com/2026/05/14/cerebras-cbrs-stock-trade-nasdaq-ipo.html, https://www.trendforce.com/news/2026/03/23/news-huawei-debuts-atlas-350-on-ascend-950pr-with-in-house-hbm-touting-2-8x-h20-performance)."
+ ]
+}

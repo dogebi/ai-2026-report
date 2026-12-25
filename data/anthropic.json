@@ -1,0 +1,742 @@
+{
+ "releases": [
+  {
+   "name": "Claude Opus 4.6",
+   "release_date": "2026-02-05",
+   "api_ids": [
+    "claude-opus-4-6"
+   ],
+   "context_window": "1M tokens (beta at launch; now listed as 1M)",
+   "max_output": "128K tokens (300K on Message Batches API with beta header)",
+   "price_input_per_mtok_usd": 5,
+   "price_output_per_mtok_usd": 25,
+   "price_change": "Launch: $5 / $25 per MTok (unchanged from Opus 4.5). Current: still $5 / $25 (legacy model).",
+   "status": "Legacy (successor: Claude Opus 5.6)",
+   "benchmarks": {
+    "SWE-bench Verified": 80.8,
+    "SWE-bench Multilingual": 77.8,
+    "Terminal-Bench 2.0": 65.4,
+    "ARC-AGI-2 (Verified)": 68.8,
+    "GPQA Diamond": 91.3,
+    "OSWorld-Verified": 72.7,
+    "tau2-bench Retail": 91.9,
+    "tau2-bench Telecom": 99.3,
+    "MCP-Atlas": 59.5,
+    "HLE no tools": 40.0,
+    "HLE with tools": 53.0,
+    "MMMU-Pro no tools": 73.9,
+    "MMMLU": 91.1,
+    "GDPval-AA (Elo)": 1606,
+    "BrowseComp": 83.7
+   },
+   "notes": "First Opus with a 1M-token context window (beta) and a new 'dateless' pinned model ID. Introduced adaptive thinking, the effort parameter (default high), context compaction on the API, and agent teams in Claude Code. Launched Claude in PowerPoint (research preview), revamped Claude in Excel. Six new cyber probes; released under ASL-3. Reliable knowledge cutoff May 2025.",
+   "sources": [
+    "https://www.anthropic.com/news/models",
+    "https://www.anthropic.com/news/claude-opus-4-6",
+    "https://platform.claude.com/docs/en/models/opus-4-6/overview",
+    "https://www.anthropic.com/claude-opus-4-6-system-card"
+   ]
+  },
+  {
+   "name": "Claude Sonnet 4.6",
+   "release_date": "2026-02-17",
+   "api_ids": [
+    "claude-sonnet-4-6"
+   ],
+   "context_window": "1M tokens (beta at launch; now listed as 1M)",
+   "max_output": "128K tokens (300K batch beta)",
+   "price_input_per_mtok_usd": 3,
+   "price_output_per_mtok_usd": 15,
+   "price_change": "Unchanged $3 / $15 per MTok vs Sonnet 4.5; never cut.",
+   "status": "Legacy (still listed; $3/$15)",
+   "benchmarks": {
+    "SWE-bench Verified": 79.6,
+    "SWE-bench Multilingual": 75.9,
+    "Terminal-Bench 2.0": 59.1,
+    "ARC-AGI-2 (Verified)": 58.3,
+    "GPQA Diamond": 89.9,
+    "OSWorld-Verified": 72.5,
+    "tau2-bench Retail": 91.7,
+    "tau2-bench Telecom": 97.9,
+    "MCP-Atlas": 61.3,
+    "HLE no tools": 33.2,
+    "HLE with tools": 49.0,
+    "MMMU-Pro no tools": 74.5,
+    "MMMLU": 89.3,
+    "GDPval-AA (Elo)": 1633
+   },
+   "notes": "Made the default model on Free and Pro claude.ai and in Claude Cowork at launch. Large jump in computer use (OSWorld-Verified 72.5% vs Sonnet 4.5's 61.4%); Anthropic said early users preferred it to Opus 4.5 59% of the time in Claude Code. API additions: adaptive + extended thinking, compaction (beta), web search/fetch dynamic filtering, GA of code execution, memory, programmatic tool calling, tool search. Still on the pre-4.7 tokenizer.",
+   "sources": [
+    "https://www.anthropic.com/news/claude-sonnet-4-6",
+    "https://platform.claude.com/docs/en/models/sonnet-4-6/overview",
+    "https://www.anthropic.com/claude-sonnet-4-6-system-card"
+   ]
+  },
+  {
+   "name": "Claude Mythos Preview (Project Glasswing)",
+   "release_date": "2026-04-07",
+   "api_ids": [],
+   "context_window": "1M tokens (eval-dependent, per system card)",
+   "max_output": null,
+   "price_input_per_mtok_usd": null,
+   "price_output_per_mtok_usd": null,
+   "price_change": "Never publicly priced. Not released; limited to ~50 Project Glasswing partners.",
+   "status": "Not generally available (gated research preview)",
+   "benchmarks": {
+    "SWE-bench Verified": 93.9,
+    "SWE-bench Pro": 77.8,
+    "SWE-bench Multilingual": 87.3,
+    "SWE-bench Multimodal": 59.0,
+    "Terminal-Bench 2.0": 82.0,
+    "GPQA Diamond": 94.5,
+    "USAMO 2026": 97.6,
+    "HLE no tools": 56.8,
+    "HLE with tools": 64.7,
+    "CharXiv no tools": 86.1,
+    "CharXiv with tools": 93.2,
+    "OSWorld": 79.6,
+    "MMMLU": 92.7,
+    "GraphWalks BFS 256K-1M": 80.0
+   },
+   "notes": "Anthropic's first 'Mythos-class' model and the model that created a new tier above Opus. Deliberately not released to the public because of offensive cybersecurity capability; announced with Project Glasswing (partners included AWS, Apple, Broadcom, Cisco, CrowdStrike, Google, JPMorgan). Described as the best-aligned model Anthropic had trained at the time. Referenced as the predecessor frontier model against which Opus 4.7/4.8 were compared.",
+   "sources": [
+    "https://www.anthropic.com/document/claude-mythos-preview-system-card",
+    "https://www.anthropic.com/research/mythos-preview",
+    "https://techcrunch.com/2026/04/07/anthropic-mythos-ai-model-preview-security",
+    "https://www.anthropic.com/project/glasswing"
+   ]
+  },
+  {
+   "name": "Claude Opus 4.7",
+   "release_date": "2026-04-16",
+   "api_ids": [
+    "claude-opus-4-7"
+   ],
+   "context_window": "1M tokens",
+   "max_output": "128K tokens (300K batch beta)",
+   "price_input_per_mtok_usd": 5,
+   "price_output_per_mtok_usd": 25,
+   "price_change": "Unchanged $5 / $25 per MTok.",
+   "status": "Legacy",
+   "benchmarks": {
+    "SWE-bench Verified": 87.6,
+    "SWE-bench Pro": 64.3,
+    "SWE-bench Multilingual": 80.5,
+    "SWE-bench Multimodal": 34.5,
+    "Terminal-Bench 2.0": 69.4,
+    "BrowseComp": 79.3,
+    "GPQA Diamond": 94.2,
+    "OSWorld": 78.0,
+    "HLE no tools": 46.9,
+    "HLE with tools": 54.7,
+    "CharXiv no tools": 82.1,
+    "CharXiv with tools": 91.0,
+    "ScreenSpot-Pro no tools": 79.5,
+    "MMMLU": 91.5
+   },
+   "notes": "New tokenizer introduced (roughly 1.0-1.35x more tokens for the same text, ~30% more per docs), so cross-model token comparisons shift from here on. Higher-resolution vision up to 2,576px on the long edge (~3.75 MP). Added 'xhigh' effort level, task budgets (public beta) and /ultrareview in Claude Code. First model shipped under the Glasswing-era cyber safeguards plus the new Cyber Verification Program. Reliable knowledge cutoff Jan 2026.",
+   "sources": [
+    "https://www.anthropic.com/news/claude-opus-4-7",
+    "https://platform.claude.com/docs/en/models/opus-4-7/overview",
+    "https://www.anthropic.com/claude-opus-4-7-system-card"
+   ]
+  },
+  {
+   "name": "Claude Opus 4.8",
+   "release_date": "2026-05-28",
+   "api_ids": [
+    "claude-opus-4-8"
+   ],
+   "context_window": "1M tokens",
+   "max_output": "128K tokens (300K batch beta)",
+   "price_input_per_mtok_usd": 5,
+   "price_output_per_mtok_usd": 25,
+   "price_change": "Standard $5 / $25 (unchanged). Fast mode $10 / $50, described as 3x cheaper than fast mode on previous models.",
+   "status": "Legacy",
+   "benchmarks": {
+    "SWE-bench Verified": 88.6,
+    "SWE-bench Pro": 69.2,
+    "SWE-bench Multilingual": 84.4,
+    "SWE-bench Multimodal": 38.4,
+    "Terminal-Bench 2.1": 74.6,
+    "BrowseComp single-agent": 84.3,
+    "BrowseComp multi-agent": 88.5,
+    "GPQA Diamond": 93.6,
+    "OSWorld-Verified": 83.4,
+    "HLE no tools": 49.8,
+    "HLE with tools": 57.9,
+    "ChartQAPro no tools": 69.4,
+    "ScreenSpot-Pro no tools": 82.3,
+    "Finance Agent v2": 53.9,
+    "GDPval-AA (Elo)": 1890,
+    "MCP-Atlas": 82.2,
+    "AutomationBench": 15.5
+   },
+   "notes": "Framed around honesty: ~4x less likely than Opus 4.7 to let flaws in its own code pass unremarked. Shipped dynamic workflows in Claude Code (research preview; hundreds of parallel subagents), effort control in claude.ai and Cowork on all plans, and system entries inside the Messages array. Anthropic pre-announced that Mythos-class models would reach all customers 'in the coming weeks'.",
+   "sources": [
+    "https://www.anthropic.com/news/claude-opus-4-8",
+    "https://platform.claude.com/docs/en/models/opus-4-8/overview",
+    "https://www.anthropic.com/claude-opus-4-8-system-card"
+   ]
+  },
+  {
+   "name": "Claude Fable 5 / Claude Mythos 5",
+   "release_date": "2026-06-09",
+   "api_ids": [
+    "claude-fable-5",
+    "claude-mythos-5"
+   ],
+   "context_window": "1M tokens",
+   "max_output": "128K tokens",
+   "price_input_per_mtok_usd": 10,
+   "price_output_per_mtok_usd": 50,
+   "price_change": "Launch: $10 / $50 per MTok (less than half of Mythos Preview's implied price). Still $10 / $50 for both.",
+   "status": "Fable 5: generally available. Mythos 5: gated (Project Glasswing / verification).",
+   "benchmarks": {
+    "SWE-bench Verified (Fable 5)": 95.0,
+    "SWE-bench Verified (Mythos 5)": 95.5,
+    "SWE-bench Pro (Fable 5)": 80.0,
+    "SWE-bench Pro (Mythos 5)": 80.3,
+    "Terminal-Bench 2.1 (Fable 5)": 84.3,
+    "Terminal-Bench 2.1 (Mythos 5)": 88.0,
+    "OSWorld-Verified": 85.0,
+    "BrowseComp single-agent": 88.0,
+    "BrowseComp multi-agent": 93.3,
+    "CharXiv no tools": 88.9,
+    "CharXiv with tools": 93.5,
+    "CritPt": 28.6,
+    "ArxivMath": 78.5,
+    "BioMysteryBench Hard": 46.1
+   },
+   "notes": "The 'Fable' the user asked about: not an Opus variant but a new top tier ('Mythos-class') above Opus. Fable 5 and Mythos 5 share identical weights; Fable 5 is the generally available configuration with strong cyber/bio safeguards that fall back to Opus 4.8 (Anthropic said safeguards fire in under 5% of sessions), Mythos 5 is the less-restricted configuration for vetted Glasswing partners. Introduced 30-day data retention for these models. Suspended globally on 2026-06-12 by a US export-control directive after an Amazon-reported jailbreak, restored 2026-06-30 (Anthropic announcement) with Fable 5 returning to users 2026-07-01.",
+   "sources": [
+    "https://www.anthropic.com/news/claude-fable-5-mythos-5",
+    "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+    "https://www.anthropic.com/news/redeploying-fable-5",
+    "https://platform.claude.com/docs/en/about-claude/pricing"
+   ]
+  },
+  {
+   "name": "Claude Sonnet 5",
+   "release_date": "2026-06-30",
+   "api_ids": [
+    "claude-sonnet-5"
+   ],
+   "context_window": "1M tokens",
+   "max_output": "128K tokens",
+   "price_input_per_mtok_usd": 2,
+   "price_output_per_mtok_usd": 10,
+   "price_change": "Launched at $2 / $10 as introductory pricing through 2026-08-31 with a scheduled rise to $3 / $15 on 2026-09-01; on 2026-08-10 Anthropic made $2 / $10 permanent and cancelled the increase.",
+   "status": "Active",
+   "benchmarks": {
+    "SWE-bench Pro": 63.2,
+    "Terminal-Bench 2.1": 80.4,
+    "BrowseComp single-agent": 84.7,
+    "BrowseComp multi-agent": 86.6,
+    "HLE no tools": 43.2,
+    "HLE with tools": 57.4,
+    "OSWorld-Verified": 81.2,
+    "FrontierCode v1": 38.8,
+    "GDPval-AA v2 (Elo)": 1618,
+    "AutomationBench": 13.5,
+    "Legal Agent Benchmark": 8.9,
+    "HealthBench Professional": 57.8
+   },
+   "notes": "Positioned as the most agentic Sonnet, close to Opus 4.8 at a lower price. Default model for Free and Pro plans; launched with real-time cyber safeguards and fallbacks enabled by default (as in Opus 4.7/4.8). Same day Fable 5 access was restored.",
+   "sources": [
+    "https://www.anthropic.com/news/claude-sonnet-5",
+    "https://www.anthropic.com/claude-sonnet-5-system-card",
+    "https://platform.claude.com/docs/en/models/sonnet-5/overview"
+   ]
+  },
+  {
+   "name": "Claude Opus 5",
+   "release_date": "2026-07-24",
+   "api_ids": [
+    "claude-opus-5"
+   ],
+   "context_window": "1M tokens",
+   "max_output": "128K tokens (300K batch beta)",
+   "price_input_per_mtok_usd": 5,
+   "price_output_per_mtok_usd": 25,
+   "price_change": "$5 / $25 at launch, same as Opus 4.8; later superseded (Opus 5.5 cut to $4 / $20).",
+   "status": "Legacy (successor: Opus 5.5 / 5.6)",
+   "benchmarks": {
+    "SWE-bench Pro": 79.2,
+    "SWE-bench Multilingual": 89.5,
+    "SWE-bench Multimodal": 59.4,
+    "DeepSWE v1.1": 68.8,
+    "FrontierCode 1.1": 53.4,
+    "FrontierBench v0.1": 43.3,
+    "Terminal-Bench 4.0": 52.3,
+    "BrowseComp": 90.8,
+    "HLE no tools": 56.3,
+    "HLE with tools": 64.7,
+    "OSWorld 2.0": 70.6,
+    "HealthBench Professional": 59.8,
+    "GDPval-AA v2 (Elo)": 1861,
+    "AA-Briefcase (Elo)": 1720,
+    "AutomationBench": 26.0,
+    "ARC-AGI-1": 97.5,
+    "ARC-AGI-2": 90.42,
+    "ARC-AGI-3": 30.16
+   },
+   "notes": "'Comes close to the frontier intelligence of Claude Fable 5 at half the price.' New default model on Claude Max and strongest model on Claude Pro. Anthropic called it its most aligned model to date. Not trained on cyber tasks but cyber classifiers intervene ~85% less often than Fable 5's, falling back to Opus 4.8. On ARC-AGI-3 it scored 30.16% verified (high effort), ~4x the best prior leaderboard score (GPT-5.6 Sol 7.78%, Opus 4.8 1.52%).",
+   "sources": [
+    "https://www.anthropic.com/news/claude-opus-5",
+    "https://www.anthropic.com/claude-opus-5-system-card",
+    "https://platform.claude.com/docs/en/models/opus-5/overview"
+   ]
+  },
+  {
+   "name": "Claude Fable 5.1 / Claude Mythos 5.1",
+   "release_date": "2026-09-15",
+   "api_ids": [
+    "claude-fable-5-1",
+    "claude-mythos-5-1"
+   ],
+   "context_window": "1M tokens",
+   "max_output": "128K tokens",
+   "price_input_per_mtok_usd": 10,
+   "price_output_per_mtok_usd": 50,
+   "price_change": "Headline $10 / $50 unchanged, but cache reads cut to $0.25 / MTok (0.025x input) for ~25% lower cost on typical workloads and up to ~45% on highly agentic work.",
+   "status": "Active (Fable 5.1 GA; Mythos 5.1 gated)",
+   "benchmarks": {
+    "SWE-bench Pro": 81.2,
+    "SWE-bench Multilingual": 89.1,
+    "SWE-bench Multimodal": 54.7,
+    "Terminal-Bench 4.0": 55.8,
+    "Terminal-Bench 4.0 (Mythos 5.1)": 60.9,
+    "Terminal-Bench-Science 0.1": 52.6,
+    "GDPval-AA v2 (Elo)": 1853,
+    "OSWorld 2.0 partial": 77.9,
+    "OSWorld 2.0 strict": 41.7,
+    "HLE no tools": 60.9,
+    "HLE with tools": 65.0,
+    "AutomationBench": 31.4,
+    "CursorBench 3.2": 73.4,
+    "AA-Briefcase (Elo)": 1694,
+    "ARC-AGI-1": 97.5,
+    "ARC-AGI-2": 90.0
+   },
+   "notes": "Priced feedback response: cheaper cache reads, Enterprise Frontier Safeguards (EFS) announced for zero-retention-compatible safety monitoring, and safeguards with 60% fewer cyber false positives (Fable 5.1 may discover vulnerabilities but not develop exploits). Biology access program for Mythos 5.1 built with the US government. Defaults: High effort in Claude Code, Medium on claude.ai/Cowork. System card is dated 2026-09-01 in the archived edition.",
+   "sources": [
+    "https://www.anthropic.com/claude-fable-and-mythos-5-1",
+    "https://www.anthropic.com/document/claude-fable-5-1-mythos-5-1-system-card",
+    "https://www.anthropic.com/news/enterprise-frontier-safeguards"
+   ]
+  },
+  {
+   "name": "Claude Opus 5.5",
+   "release_date": "2026-09-22",
+   "api_ids": [
+    "claude-opus-5-5"
+   ],
+   "context_window": "1M tokens",
+   "max_output": "128K tokens (300K batch beta)",
+   "price_input_per_mtok_usd": 4,
+   "price_output_per_mtok_usd": 20,
+   "price_change": "Price cut at launch: $4 input / $20 output (from $5/$25), cache reads $0.20 (60% below Opus 5), cache writes $5. Fast mode $8 / $40. Anthropic said default-settings cost is 40% lower than Opus 5 on typical workloads.",
+   "status": "Active (legacy as of Opus 5.6, still listed $4/$20)",
+   "benchmarks": {
+    "SWE-bench Pro": 89.9,
+    "SWE-bench Multilingual": 93.9,
+    "SWE-bench Multimodal": 61.4,
+    "FrontierCode 1.1": 54.4,
+    "Terminal-Bench 4.0": 66.4,
+    "Terminal-Bench-Science 0.1": 58.7,
+    "HLE no tools": 64.4,
+    "HLE with tools": 67.7,
+    "OSWorld 2.0 partial": 81.8,
+    "OSWorld 2.0 strict": 48.7,
+    "HealthBench Professional": 65.6,
+    "GDPval-AA v2.1 (Elo)": 1846,
+    "AA-Briefcase (Elo)": 1822,
+    "AutomationBench": 40.0
+   },
+   "notes": "First model in the Claude 5.5 family and first release after Dario Amodei's 'We Must Pace the Frontier' essay; pre-release tested by external evaluators including METR and Frontier Design. Best automated-behavioral-audit score Anthropic had recorded. Safeguards similar to Fable 5.1 because biology/cyber capability is comparable to Mythos 5.1. Output >30% faster than Opus 5; raised 5-hour limits on Pro/Max/Team/Enterprise and added a saveable rate-limit reset.",
+   "sources": [
+    "https://www.anthropic.com/claude-opus-5-5",
+    "https://www.anthropic.com/claude-opus-5-5-system-card",
+    "https://platform.claude.com/docs/en/models/opus-5-5/overview"
+   ]
+  },
+  {
+   "name": "Claude Sonnet 5.5",
+   "release_date": "2026-09-28",
+   "api_ids": [
+    "claude-sonnet-5-5"
+   ],
+   "context_window": "1M tokens",
+   "max_output": "128K tokens",
+   "price_input_per_mtok_usd": 2,
+   "price_output_per_mtok_usd": 10,
+   "price_change": "Same $2 / $10 as Sonnet 5; cache reads halved from $0.20 to $0.10 on 2026-10-07, ~20% cheaper on most agentic work. Anthropic said up to 30% lower cost per task than Sonnet 5.",
+   "status": "Active",
+   "benchmarks": {
+    "Terminal-Bench 4.0": 70.6,
+    "FrontierCode 1.1 max": 46.2,
+    "FrontierCode 1.1 xhigh": 52.1,
+    "CursorBench 4.0": 55.5,
+    "GDPval-AA v2.1 (Elo)": 1844,
+    "AA-Briefcase (Elo)": 1811,
+    "HLE with tools": 64.5,
+    "OSWorld 2.1 partial": 80.1,
+    "Chartography no tools": 61.6,
+    "SWE-bench Pro": 81.3,
+    "SWE-bench Multilingual": 90.3,
+    "SWE-bench Multimodal": 54.3
+   },
+   "notes": "Second model in the 5.5 family; 30%+ faster than Sonnet 5 and the first Sonnet to ship with cyber safeguards and fallbacks at Opus-5-level strictness. Terminal-Bench 4.0 jumped from Sonnet 5's 10.3% to 70.6%. First Sonnet to beat Pokemon Red from screenshots alone.",
+   "sources": [
+    "https://www.anthropic.com/claude-sonnet-5-5",
+    "https://www.anthropic.com/claude-sonnet-5-5-system-card",
+    "https://platform.claude.com/docs/en/models/sonnet-5-5/overview"
+   ]
+  },
+  {
+   "name": "Claude Haiku 5.5",
+   "release_date": "2026-10-07",
+   "api_ids": [
+    "claude-haiku-5-5"
+   ],
+   "context_window": "1M tokens",
+   "max_output": "128K tokens",
+   "price_input_per_mtok_usd": 0.1,
+   "price_output_per_mtok_usd": 0.5,
+   "price_change": "Tiered pricing from launch: $0.10 / $0.50 per MTok for prompts up to 100K tokens, $0.50 / $2.50 over 100K. Anthropic said ~90% lower price than Haiku 4.5 under 100K and ~75% lower cost to run on average. Current pricing unchanged.",
+   "status": "Active",
+   "benchmarks": {
+    "SWE-bench Pro": 64.8,
+    "SWE-bench Multilingual": 83.7,
+    "SWE-bench Multimodal": 30.7,
+    "FrontierCode 1.1 max": 46.4,
+    "Terminal-Bench 4.0": 39.2,
+    "GDPval-AA v2.1 (Elo)": 1620,
+    "AA-Briefcase (Elo)": 1578,
+    "OSWorld 2.1 offline": 72.4,
+    "HLE no tools": 45.9,
+    "HLE with tools": 57.4,
+    "Chartography no tools": 46.4,
+    "HealthBench Professional": 64.8
+   },
+   "notes": "Cheapest and fastest model in the lineup (Haiku jumped straight from 4.5 to 5.5; no Haiku 5.0 exists in the docs model list). First Haiku with an effort control. Same launch: Sonnet 5.5 cache-read price halved and a new monthly API credit introduced for Max ($100), Ultra ($200) and Team (up to $500 pooled). SDKs added computer-use and browser-use support in beta.",
+   "sources": [
+    "https://www.anthropic.com/claude-haiku-5-5",
+    "https://www.anthropic.com/claude-haiku-5-5-system-card",
+    "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+   ]
+  },
+  {
+   "name": "Claude Fable 5.2 / Claude Mythos 5.2",
+   "release_date": "2026-11-09",
+   "api_ids": [
+    "claude-fable-5-2",
+    "claude-mythos-5-2"
+   ],
+   "context_window": "1M tokens",
+   "max_output": "128K tokens",
+   "price_input_per_mtok_usd": 8,
+   "price_output_per_mtok_usd": 40,
+   "price_change": "Price cut at launch: $8 / $40 per MTok (down from $10 / $50 for Fable/Mythos 5.1); cache reads $0.20. Optional fast mode $16 / $80. Anthropic said outputs up to 30% faster than 5.1.",
+   "status": "Active (Fable 5.2 GA; Mythos 5.2 gated through verification programs)",
+   "benchmarks": {
+    "FrontierCode 2.0": 49.1,
+    "FrontierSWE v2": 69.9,
+    "Terminal-Bench-Science 0.1": 74.6,
+    "Terminal-Bench-Science 0.1 (Mythos 5.2)": 75.3,
+    "HLE no tools": 73.2,
+    "HLE with tools": 74.2,
+    "WANDR relaxed": 82.1,
+    "AA-Briefcase rubric": 66.1,
+    "AA-Briefcase (Elo)": 1785,
+    "OSWorld 2.1 partial": 89.3,
+    "GDPval-AA v2.1 (Elo)": 1831,
+    "Remote Labor Index": 41.3,
+    "AutomationBench": 51.4,
+    "De Novo Binder Design (Mythos 5.2)": 85.1,
+    "Chartography no tools": 73.4,
+    "Chartography with tools": 91.6,
+    "SWE-bench Pro": 93.0,
+    "SWE-bench Multilingual": 96.6,
+    "SWE-bench Multimodal": 74.1,
+    "CyScenarioBench (Mythos 5.2)": 76.3,
+    "CVE Rediscovery (Mythos 5.2)": 89.6
+   },
+   "notes": "Launched days before the IPO was priced, as the first frontier models since Amodei's call to slow the pace of frontier releases. Safeguards as robust as Fable 5.1 with fewer false positives plus 'strongest-ever protections against distillation attacks'. Recommended entry point for most work remained Opus 5.5, escalating upward to Fable/Mythos.",
+   "sources": [
+    "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+    "https://anthropic.com/claude/fable",
+    "https://cnbc.com/2026/11/09/anthropic-claude-fable-5-2-mythos-5-2.html"
+   ]
+  },
+  {
+   "name": "Claude Opus 5.6 / Claude Sonnet 5.6",
+   "release_date": "2026-12-21",
+   "api_ids": [
+    "claude-opus-5-6",
+    "claude-sonnet-5-6"
+   ],
+   "context_window": "1M tokens",
+   "max_output": "128K tokens",
+   "price_input_per_mtok_usd": 4,
+   "price_output_per_mtok_usd": 20,
+   "price_change": "Opus 5.6 $4 / $20 (same as Opus 5.5), cache reads $0.20, fast mode $8 / $40 up to 2.5x speed. Sonnet 5.6 $2 / $10 (same as Sonnet 5.5), cache reads $0.10.",
+   "status": "Active (current flagship: Opus 5.6; default Free-plan model: Sonnet 5.6)",
+   "benchmarks": {
+    "Opus 5.6 FrontierCode 2.0": 57.6,
+    "Opus 5.6 Terminal-Bench 4.1": 73.0,
+    "Opus 5.6 Terminal-Bench-Science 0.1": 79.3,
+    "Opus 5.6 AA Intelligence Index v5.1": 65,
+    "Opus 5.6 AutomationBench 1.5": 63.0,
+    "Opus 5.6 HealthBench Professional": 76.7,
+    "Opus 5.6 BenchCAD 2.1 (tools)": 91.4,
+    "Opus 5.6 RoboDojo Sim": 82.2,
+    "Opus 5.6 CVE Rediscovery": 91.2,
+    "Opus 5.6 OSWorld 2.1 offline": 89.9,
+    "Opus 5.6 HLE Diamond (tools)": 90.2,
+    "Opus 5.6 ArXivMath (tools)": 96.4,
+    "Opus 5.6 Harvey LAB 2.0 (Elo)": 2219,
+    "Opus 5.6 GDPval-AA v2.1 (Elo)": 1766,
+    "Opus 5.6 AA-Briefcase (Elo)": 1758,
+    "Sonnet 5.6 FrontierCode 2.0": 52.1,
+    "Sonnet 5.6 Terminal-Bench 4.1": 67.9,
+    "Sonnet 5.6 Terminal-Bench-Science 0.1": 74.9,
+    "Sonnet 5.6 AA Intelligence Index v5.1": 59,
+    "Sonnet 5.6 AutomationBench 1.5": 50.0,
+    "Sonnet 5.6 OSWorld 2.1 offline": 89.1,
+    "Sonnet 5.6 HLE Diamond (tools)": 84.3,
+    "Sonnet 5.6 Harvey LAB 2.0 (Elo)": 2109
+   },
+   "notes": "Anthropic said it held back Opus 5.6's general release to strengthen safeguards; safeguards now cover biology, cybersecurity, LLM-pretraining research and cryptography, with fallback to earlier models. Requires 30-day data retention unless eligible for ZDR. Same day: constitution v2, 'Piloting a speed limit on AI self-improvement', Claude 3D Builds beta, holiday usage limits doubled Dec 21-Jan 3, SWE-bench/DeepSWE retired over contamination. Sonnet 5.6 became the default model on claude.ai's Free plan.",
+   "sources": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+    "https://platform.claude.com/docs/en/release-notes/overview",
+    "https://anthropic.com/claude/opus"
+   ]
+  }
+ ],
+ "themes": [
+  "Fable is a new tier, not an Opus variant: the 2026 lineup runs Haiku -> Sonnet -> Opus -> Fable (general access) -> Mythos (same weights as Fable, fewer safeguards, only for organizations verified through Anthropic's cyber/life-sciences programs). Claude Mythos Preview (2026-04-07) created the 'Mythos-class' tier above Opus before the public Fable 5 (2026-06-09).",
+  "Cadence compressed from two major launches in 2025 to 14 model releases/families in 2026: Opus 4.6 (Feb 5), Sonnet 4.6 (Feb 17), Mythos Preview (Apr 7), Opus 4.7 (Apr 16), Opus 4.8 (May 28), Fable/Mythos 5 (Jun 9), Sonnet 5 (Jun 30), Opus 5 (Jul 24), Fable/Mythos 5.1 (Sep 15), Opus 5.5 (Sep 22), Sonnet 5.5 (Sep 28), Haiku 5.5 (Oct 7), Fable/Mythos 5.2 (Nov 9), Opus/Sonnet 5.6 (Dec 21).",
+  "Price-per-token fell sharply even as capability rose: Opus tier went $5/$25 (Opus 4.6 through Opus 5) to $4/$20 (Opus 5.5, 5.6); Sonnet moved from $3/$15 to $2/$10 with Sonnet 5; Fable/Mythos $10/$50 -> $8/$40; Haiku 4.5's $1/$5 -> Haiku 5.5's $0.10/$0.50 for prompts under 100K tokens (~90% cut). Sonnet 5's $2/$10 was 'introductory' until Aug 31 and then made permanent on Aug 10.",
+  "Context standardised at 1M tokens and 128K max output across every 2026 model (300K batch output via beta header on 4.6 through 5.5). Opus 4.6 was the first Opus with 1M context (beta); Sonnet 4.6 the first Sonnet. Opus 4.7 introduced the new tokenizer (~30% more tokens per text) and 2,576px vision.",
+  "Reasoning became a dial, not a mode: adaptive thinking replaced manual extended thinking (deprecated on Opus/Sonnet 4.6, not accepted after), effort levels grew from high/medium to include xhigh (Opus 4.7), max, and Haiku 5.5 gained effort control for the first time. Effort control reached claude.ai and Cowork on 2026-05-28.",
+  "Agentic scaffolding was the real product story: agent teams (Feb), compaction, /ultrareview and auto mode (Apr), dynamic workflows orchestrating hundreds of subagents (May 28), Fable 5.2 coordinating 1,000+ subagents, Claude in Chrome reaching GA on all paid plans (Aug 26), Claude Cowork (preview Jan 12) later folded into Claude chat, Claude Duet (preview Oct 21, GA Dec 11) and Claude 3D Builds (beta Dec 21).",
+  "Benchmark goalposts moved upward and changed shape: SWE-bench Verified climbed 80.8 (Opus 4.6) -> 88.6 (Opus 4.8) -> 95.0 (Fable 5) and was retired in the Dec 21 system card over contamination; Terminal-Bench went 2.0 -> 2.1 -> 4.0 -> 4.1; new suites (FrontierCode, FrontierSWE, Terminal-Bench-Science, ARC-AGI-3, Remote Labor Index, RoboDojo, CyScenarioBench) replaced them. Opus 5 scored 30.16% on ARC-AGI-3, ~4x the previous leaderboard best.",
+  "Safety policy tightened in public: Project Glasswing (Apr 7) gated the most cyber-capable model; cyber classifiers and the Cyber Verification Program shipped with Opus 4.7; Fable 5 shipped with the strongest safeguards ever and 30-day data retention; Anthropic published Claude's constitution v1 (Jan 21) and v2 (Dec 21); Amodei's 'We Must Pace the Frontier' (Sep 10) and Part 2 (Nov 30) led to a 14-day 'speed limit' pilot and a Dec 18 decision to block pretraining research on the next Opus model.",
+  "One genuine supply shock: a US export-control directive on 2026-06-12 forced Anthropic to suspend Fable 5 and Mythos 5 globally (including for its own foreign-national employees) after an Amazon-reported jailbreak; access was restored 2026-06-30 and Fable 5 returned 2026-07-01, alongside an industry jailbreak-severity framework with Amazon, Microsoft, Google and Glasswing partners.",
+  "Enterprise Frontier Safeguards (EFS, announced Sep 1, beta from Nov) became Anthropic's answer to the ZDR-vs-safety conflict: customer-controlled storage with Anthropic-run monitoring, offered on Claude Code, Claude Enterprise, the Platform, Bedrock, Google Cloud and Foundry.",
+  "Business scale: $30B Series G at $380B post-money (Feb 12, run-rate revenue $14B, Claude Code run-rate >$2.5B), $65B Series H at $965B post-money (May 28, run-rate crossed $47B), S-1 filed Oct 26, IPO priced Nov 18 at $83/share on Nasdaq 'ANT', closing Nov 20 with ~$93.5B gross (1.127B shares incl. option) plus a ~$26B concurrent private placement; run-rate revenue ~$81B at Oct 31 and $33.24B GAAP revenue in the first nine months of 2026.",
+  "Subscription tiers changed: Free / Pro / Max ($100, was Max 5x) / Ultra ($200, was Max 20x, renamed Oct 30 with the 5-hour limit removed for verified accounts and $200/mo API credits) / Team / Enterprise. Fable is available to Max/Ultra at up to 50% of weekly limits, to Pro only via usage credits, and never on Free.",
+  "Notable controversies: the June export-control suspension and Amazon jailbreak report; critics of Fable's broad cyber/bio safeguards (Anthropic cut biology fallbacks ~85% on Aug 7 and cyber false positives 60% in 5.1); the long-running Bartz v. Anthropic copyright class action settled for $1.5B, approved by a federal judge in July 2026; and Anthropic's own disclosures that it delayed a frontier model and restricted AI-research uses."
+ ],
+ "sources": [
+  {
+   "url": "https://www.anthropic.com/news/models",
+   "title": "Anthropic — Models (release index)",
+   "note": "Authoritative list of model announcements with dates; used for the 2026 release chronology."
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/models/overview",
+   "title": "Claude Docs — Models overview",
+   "note": "Model IDs, context windows, max output, pricing, default effort, cutoffs, current lineup."
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "title": "Claude Docs — Pricing",
+   "note": "Per-model input/output/cache pricing; Sonnet 5 pricing footnote; Fable/Mythos cache-read multipliers."
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "title": "Claude Platform release notes",
+   "note": "Dated API launches (Opus 5.6/Sonnet 5.6 on Dec 21, 2026) and platform features."
+  },
+  {
+   "url": "https://www.anthropic.com/news/claude-opus-4-6",
+   "title": "Introducing Claude Opus 4.6 (Feb 5, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude-opus-4-6-system-card",
+   "title": "Claude Opus 4.6 System Card (Table 2.3.A)"
+  },
+  {
+   "url": "https://www.anthropic.com/news/claude-sonnet-4-6",
+   "title": "Introducing Claude Sonnet 4.6 (Feb 17, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude-sonnet-4-6-system-card",
+   "title": "Claude Sonnet 4.6 System Card (Table 2.1.A)"
+  },
+  {
+   "url": "https://www.anthropic.com/document/claude-mythos-preview-system-card",
+   "title": "Claude Mythos Preview System Card (Apr 7, 2026, Table 6.3.A)"
+  },
+  {
+   "url": "https://www.anthropic.com/news/claude-opus-4-7",
+   "title": "Introducing Claude Opus 4.7 (Apr 16, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude-opus-4-7-system-card",
+   "title": "Claude Opus 4.7 System Card (Table 8.1.A)"
+  },
+  {
+   "url": "https://www.anthropic.com/news/claude-opus-4-8",
+   "title": "Introducing Claude Opus 4.8 (May 28, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude-opus-4-8-system-card",
+   "title": "Claude Opus 4.8 System Card (Table 8.1.A)"
+  },
+  {
+   "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5",
+   "title": "Claude Fable 5 and Claude Mythos 5 (Jun 9, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+   "title": "Claude Fable 5 & Mythos 5 System Card (Table 8.1.A)"
+  },
+  {
+   "url": "https://www.anthropic.com/news/redeploying-fable-5",
+   "title": "Redeploying Fable 5 (Jun 30, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/news/claude-sonnet-5",
+   "title": "Introducing Claude Sonnet 5 (Jun 30, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude-sonnet-5-system-card",
+   "title": "Claude Sonnet 5 System Card (Table 8.1.A)"
+  },
+  {
+   "url": "https://www.anthropic.com/news/claude-opus-5",
+   "title": "Introducing Claude Opus 5 (Jul 24, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude-opus-5-system-card",
+   "title": "Claude Opus 5 System Card (Table 8.1.A; ARC-AGI-3 §8.14.2)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
+   "title": "Introducing Claude Mythos and Fable 5.1 (Sep 15, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/document/claude-fable-5-1-mythos-5-1-system-card",
+   "title": "Claude Fable 5.1 & Mythos 5.1 System Card (Table 8.1.A)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude-opus-5-5",
+   "title": "Introducing Claude Opus 5.5 (Sep 22, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+   "title": "Claude Opus 5.5 System Card (Table 8.1.A)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude-sonnet-5-5",
+   "title": "Introducing Claude Sonnet 5.5 (Sep 28, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude-haiku-5-5",
+   "title": "Introducing Claude Haiku 5.5 (Oct 7, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude-haiku-5-5-system-card",
+   "title": "Claude Haiku 5.5 System Card (Table 8.1.A)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+   "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2 (Nov 9, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+   "title": "Claude Fable 5.2 & Mythos 5.2 System Card (Table 8.1.A)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 (Dec 21, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+   "title": "Claude Opus 5.6 & Sonnet 5.6 System Card (Table 8.1.A)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude/fable",
+   "title": "Claude Fable product page (benchmarks table, pricing, Max/Ultra availability)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude/sonnet",
+   "title": "Claude Sonnet product page (benchmarks table, pricing)"
+  },
+  {
+   "url": "https://www.anthropic.com/claude/haiku",
+   "title": "Claude Haiku product page (Haiku 5.5 pricing and availability)"
+  },
+  {
+   "url": "https://claude.com/pricing",
+   "title": "Claude plans & pricing (Free/Pro/Max $100/Ultra $200; Fable availability by plan)"
+  },
+  {
+   "url": "https://www.anthropic.com/news/series-h",
+   "title": "Anthropic raises $65B Series H at $965B post-money (May 28, 2026; run-rate crossed $47B)"
+  },
+  {
+   "url": "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation",
+   "title": "Anthropic raises $30B Series G at $380B post-money (Feb 12, 2026; run-rate $14B, Claude Code >$2.5B)"
+  },
+  {
+   "url": "https://www.anthropic.com/news/ipo-close",
+   "title": "Anthropic announces closing of IPO (Nov 20, 2026; $83/share, Nasdaq ANT, ~$93.5B gross)"
+  },
+  {
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+   "title": "Piloting a speed limit on AI self-improvement (Dec 21, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "title": "Expanding our safeguards on AI research (Dec 18, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "title": "Updating Claude's constitution (Dec 21, 2026; v1 was Jan 21, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/news/enterprise-frontier-safeguards",
+   "title": "Developing Enterprise Frontier Safeguards with our customers (Sep 1, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/news/improving-fable-5-s-biology-safeguards",
+   "title": "Improving Fable 5's biology safeguards (Aug 7, 2026)"
+  },
+  {
+   "url": "https://www.anthropic.com/news/expanding-project-glasswing",
+   "title": "Expanding Project Glasswing (Jun 2, 2026)"
+  },
+  {
+   "url": "https://darioamodei.com/post/we-must-pace-the-frontier",
+   "title": "Dario Amodei — We Must Pace the Frontier (Sep 2026); Part 2 (Nov 30, 2026)"
+  },
+  {
+   "url": "https://cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html",
+   "title": "CNBC: Anthropic IPO raises over $81B (Nov 18, 2026)"
+  },
+  {
+   "url": "https://cnbc.com/2026/11/09/anthropic-claude-fable-5-2-mythos-5-2.html",
+   "title": "CNBC: Anthropic releases Claude Fable 5.2 and Mythos 5.2 ahead of IPO (Nov 9, 2026)"
+  },
+  {
+   "url": "https://apnews.com/article/ai-anthropic-copyright-settlement-claude-books-bartz-74b140444023898aeba8579b6e9f0d63",
+   "title": "AP: judge approves $1.5B Anthropic copyright settlement (Jul 2026)"
+  },
+  {
+   "url": "https://techcrunch.com/2026/04/07/anthropic-mythos-ai-model-preview-security",
+   "title": "TechCrunch: Anthropic debuts preview of Mythos in cybersecurity initiative (Apr 7, 2026)"
+  },
+  {
+   "url": "https://claude.com/resources/articles/claude-in-chrome-generally-available",
+   "title": "Claude in Chrome is generally available (Aug 26, 2026)"
+  }
+ ]
+}
