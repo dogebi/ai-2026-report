@@ -1,0 +1,893 @@
+{
+ "qwen": [
+  {
+   "name": "Qwen3-Coder-Next",
+   "date": "2026-01-30",
+   "api_id": null,
+   "open_weights": true,
+   "params": "80B total / 3B active (built on Qwen3-Next-80B-A3B-Base)",
+   "context": "262,144",
+   "license": "Apache-2.0",
+   "price_in": null,
+   "price_out": null,
+   "benchmarks": {
+    "SWE-bench Verified (SWE-Agent scaffold)": ">70%"
+   },
+   "notes": "오픈웨이트 코딩 에이전트 모델. tech report arXiv 2603.00729 (2026-02-28). 3B 활성으로 10~20배 큰 모델과 유사한 SWE-bench Pro 성능 주장.",
+   "sources": [
+    "https://www.alibabacloud.com/blog/602864",
+    "https://huggingface.co/Qwen/Qwen3-Coder-Next"
+   ]
+  },
+  {
+   "name": "Qwen3.5-397B-A17B / Qwen3.5-Plus",
+   "date": "2026-02-16",
+   "api_id": "qwen3.5-plus",
+   "open_weights": true,
+   "params": "397B total / 17B active (MoE + Gated DeltaNet 하이브리드)",
+   "context": "1,000,000",
+   "license": "Apache-2.0",
+   "price_in": "0.40 (qwen3.5-plus, ≤256K) / 0.172 (qwen3.5-397b-a17b, ≤128K)",
+   "price_out": "2.40 (qwen3.5-plus, ≤256K) / 1.032 (qwen3.5-397b-a17b, ≤128K)",
+   "benchmarks": {
+    "MMLU-Pro": "87.8",
+    "GPQA": "88.4",
+    "SWE-bench Verified": "76.4",
+    "AIME26": "91.3",
+    "BrowseComp": "69.0/78.6"
+   },
+   "notes": "Qwen3.5 시리즈 첫 모델(개방 397B-A17B + 호스티드 Qwen3.5-Plus, 스냅샷 2026-02-15). 네이티브 멀티모달, 201개 언어. 시리즈 문서상 2월 출시.",
+   "sources": [
+    "https://www.alibabacloud.com/blog/602894",
+    "https://huggingface.co/blog/mlabonne/qwen35"
+   ]
+  },
+  {
+   "name": "Qwen3.5-27B / 35B-A3B / 122B-A10B (및 9B·4B·2B·0.8B)",
+   "date": "2026-02-24",
+   "api_id": "qwen3.5-27b / qwen3.5-35b-a3b",
+   "open_weights": true,
+   "params": "27B dense, 35B-A3B, 122B-A10B (2/24); 9B/4B/2B/0.8B (2/27–28)",
+   "context": "262,144 (확장 가능)",
+   "license": "Apache-2.0",
+   "price_in": "0.30 (qwen3.5-27b) / 0.25 (qwen3.5-35b-a3b)",
+   "price_out": "2.40 / 2.00",
+   "benchmarks": {},
+   "notes": "Qwen3.5 오픈웨이트 소형/중형 라인업 (HF 생성일 2/24~2/28).",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+    "https://docs.qwencloud.com/developer-guides/getting-started/model-prices"
+   ]
+  },
+  {
+   "name": "Qwen3.6-Plus",
+   "date": "2026-04-02",
+   "api_id": "qwen3.6-plus",
+   "open_weights": false,
+   "params": null,
+   "context": "1,000,000",
+   "license": null,
+   "price_in": "0.50 (≤256K) / 2.00 (256K–1M)",
+   "price_out": "3.00 (≤256K) / 6.00 (256K–1M)",
+   "benchmarks": {
+    "SWE-bench Verified": "78.8",
+    "Terminal-Bench 2.0": "61.6"
+   },
+   "notes": "프로프라이어터리 Plus. preserve_thinking API 파라미터 도입. 벤치 수치는 Alibaba 발표치를 인용한 3자 집계(benchlm). 스냅샷 qwen3.6-plus-2026-04-02.",
+   "sources": [
+    "https://www.alibabacloud.com/blog/alibaba-unveils-qwen3-6-plus-to-accelerate-agentic-ai-deployment-for-enterprises-and-alibaba%E2%80%99s-ai-applications_603005",
+    "https://benchlm.ai/models/qwen3-6-plus"
+   ]
+  },
+  {
+   "name": "Qwen3.6-Flash / Qwen3.6-35B-A3B",
+   "date": "2026-04-16",
+   "api_id": "qwen3.6-flash (open: qwen3.6-35b-a3b)",
+   "open_weights": true,
+   "params": "35B total / 3B active (하이브리드 linear attention + sparse MoE)",
+   "context": "262,144 native (약 1,010,000까지 확장)",
+   "license": "Apache-2.0",
+   "price_in": "0.25 (qwen3.6-flash ≤256K) / 0.248 (qwen3.6-35b-a3b)",
+   "price_out": "1.50 / 1.485",
+   "benchmarks": {},
+   "notes": "네이티브 비전-언어 Flash. 동일 계열 오픈웨이트 35B-A3B 공개(HF 4/15).",
+   "sources": [
+    "https://docs.qwencloud.com/models/qwen3-6-flash",
+    "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+   ]
+  },
+  {
+   "name": "Qwen3.6-Max-Preview",
+   "date": "2026-04-20",
+   "api_id": "qwen3.6-max-preview",
+   "open_weights": false,
+   "params": null,
+   "context": null,
+   "license": null,
+   "price_in": null,
+   "price_out": null,
+   "benchmarks": {},
+   "notes": "Qwen3.6 시리즈 최대 폐쇄 모델 프리뷰, thinking 기본. 별도 가격표 미게시. 5월 Qwen3.7-Max로 Max 라인 전환.",
+   "sources": [
+    "https://docs.qwencloud.com/changelog/models"
+   ]
+  },
+  {
+   "name": "Qwen3.6-27B",
+   "date": "2026-04-21",
+   "api_id": "qwen3.6-27b",
+   "open_weights": true,
+   "params": "27B dense (네이티브 VLM)",
+   "context": "262,144",
+   "license": "Apache-2.0",
+   "price_in": "0.60 (≤256K)",
+   "price_out": "3.60",
+   "benchmarks": {},
+   "notes": "HF 생성 4/21, QwenCloud 등록 4/23. 3.5-27B 대비 agentic coding·STEM·공간지능 개선.",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.6-27B",
+    "https://docs.qwencloud.com/changelog/models"
+   ]
+  },
+  {
+   "name": "Qwen3.7-Max",
+   "date": "2026-05-21",
+   "api_id": "qwen3.7-max",
+   "open_weights": false,
+   "params": null,
+   "context": "1,000,000",
+   "license": null,
+   "price_in": "2.50",
+   "price_out": "7.50",
+   "benchmarks": {
+    "SWE-bench Verified": "80.4",
+    "SWE-bench Pro": "60.6",
+    "Terminal-Bench 2.0 (Terminus)": "69.7",
+    "GPQA Diamond": "92.4",
+    "HLE": "41.4",
+    "Apex": "44.5"
+   },
+   "notes": "스냅샷 qwen3.7-max-2026-05-20. 암시적 캐시 $0.50 / 명시적 캐시 생성 $3.125·읽기 $0.25. 6/8 스냅샷(6/10 등록)에서 비전 입력 추가. 프리뷰 5/17.",
+   "sources": [
+    "https://www.alibabacloud.com/blog/qwen3-7-the-agent-frontier_603154",
+    "https://docs.qwencloud.com/models/qwen3-7-max"
+   ]
+  },
+  {
+   "name": "Qwen3.7-Plus",
+   "date": "2026-06-01",
+   "api_id": "qwen3.7-plus",
+   "open_weights": false,
+   "params": null,
+   "context": "1,000,000",
+   "license": null,
+   "price_in": "0.40 (리스트가; 출시 시 20% 한시 할인 표기)",
+   "price_out": "1.60 (동일)",
+   "benchmarks": {},
+   "notes": "멀티모달 인터랙티브 하이브리드 에이전트(GUI+CLI). 스냅샷 qwen3.7-plus-2026-05-26. 암시적 캐시 $0.08, 명시적 캐시 생성 $0.50/읽기 $0.04.",
+   "sources": [
+    "https://www.alibabacloud.com/blog/qwen3-7-plus-multimodal-agent-intelligence_603206",
+    "https://docs.qwencloud.com/models/qwen3-7-plus"
+   ]
+  },
+  {
+   "name": "Qwen3.7-Flash",
+   "date": "2026-07-25",
+   "api_id": "qwen3.7-flash",
+   "open_weights": false,
+   "params": null,
+   "context": "1,000,000",
+   "license": null,
+   "price_in": "0.030 (≤32K) / 0.100 (32K–256K) / 0.200 (256K–1M)",
+   "price_out": "0.130 / 0.400 / 0.800",
+   "benchmarks": {},
+   "notes": "스냅샷 qwen3.7-flash-2026-07-15. 배치 50% 할인. 네이티브 비전-언어 Flash.",
+   "sources": [
+    "https://docs.qwencloud.com/models/qwen3-7-flash",
+    "https://docs.qwencloud.com/changelog/models"
+   ]
+  },
+  {
+   "name": "Qwen3.8-Max",
+   "date": "2026-08-03",
+   "api_id": "qwen3.8-max",
+   "open_weights": true,
+   "params": "2.4T total / 95B active (MoE)",
+   "context": "1,000,000",
+   "license": "proprietary API; 오픈웨이트는 Qwen3.8-2.4T-A95B 명으로 공개(HF 2026-08-08), 별도 커스텀 라이선스(qwen3.8-max)",
+   "price_in": "2.00",
+   "price_out": "6.00",
+   "benchmarks": {
+    "SWE-bench Pro": "67.7",
+    "Terminal-Bench 2.1": "86.6",
+    "PaperBench": "93.0",
+    "DeepSWE 1.1": "56.6",
+    "NL2Repo-Bench": "55.9",
+    "AndroidBench": "75.1"
+   },
+   "notes": "최초의 Qwen-Max급 오픈웨이트(블로그 8/3, 가중치 같은 주 공개). 캐시 히트 $0.25, 명시적 캐시 생성 $2.5/히트 $0.17. 9/2 스냅샷 qwen3.8-max-0902 등록(9/5 적용, 가격 동일). 아키텍처: 하이브리드 GDN+어텐션 92층.",
+   "sources": [
+    "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421",
+    "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+    "https://docs.qwencloud.com/models/qwen3-8-max"
+   ]
+  },
+  {
+   "name": "Qwen3.8-27B",
+   "date": "2026-08-05",
+   "api_id": "qwen3.8-27b",
+   "open_weights": true,
+   "params": "27B dense (네이티브 VLM)",
+   "context": "262,144",
+   "license": "Apache-2.0",
+   "price_in": null,
+   "price_out": null,
+   "benchmarks": {},
+   "notes": "HF 생성 8/5, QwenCloud 등록 8/19. 3.6-27B 대비 코딩·오피스 생산성 개선.",
+   "sources": [
+    "https://huggingface.co/Qwen/Qwen3.8-27B",
+    "https://docs.qwencloud.com/changelog/models"
+   ]
+  },
+  {
+   "name": "Qwen3.8-Flash-Next",
+   "date": "2026-08-24",
+   "api_id": null,
+   "open_weights": true,
+   "params": "125B 본체 + 51B N-gram 엠베딩, 6B active/token",
+   "context": "262,144 native, YaRN으로 1,000,000 확장",
+   "license": "qwen-community-1.0",
+   "price_in": null,
+   "price_out": null,
+   "benchmarks": {
+    "SWE-bench Pro": "62.5",
+    "DeepSWE 1.1": "58.7",
+    "SWE-bench Multilingual": "81.0",
+    "CoWorkBench": "73.9",
+    "AndroidWorld": "84.5"
+   },
+   "notes": "Qwen4 아키텍처 프리뷰(GDN+QSA, Gated Residual, N-gram Embedding, Muon). 프로덕션 버전은 Qwen3.8-Flash(API)로 8/26 서빙. 학습비용 Qwen3.7-Plus의 약 1/9. ※일부 자료의 '12/15 오픈웨이트' 표기는 확인되지 않음(HF 생성 2026-08-24).",
+   "sources": [
+    "https://www.alibabacloud.com/blog/qwen3-8-flash-next-a-new-architecture-towards-ultimate-cost-efficiency_603501",
+    "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+   ]
+  },
+  {
+   "name": "Qwen3.8-Flash",
+   "date": "2026-08-26",
+   "api_id": "qwen3.8-flash",
+   "open_weights": false,
+   "params": "Qwen3.8-Flash-Next 기반 (125B+51B, 6B active)",
+   "context": "1,000,000",
+   "license": null,
+   "price_in": "0.15 (국제 스코프; 글로벌 $0.113)",
+   "price_out": "0.47 (글로벌 $0.382)",
+   "benchmarks": {},
+   "notes": "기본 1M 컨텍스트·빌트인 툴. 암시적 캐시 입력 $0.016, 명시적 캐시 생성 $0.2/읽기 $0.016.",
+   "sources": [
+    "https://docs.qwencloud.com/models/qwen3-8-flash",
+    "https://docs.qwencloud.com/changelog/models"
+   ]
+  },
+  {
+   "name": "Qwen3.8-Omni-Flash",
+   "date": "2026-09-18",
+   "api_id": "qwen3.8-omni-flash",
+   "open_weights": false,
+   "params": null,
+   "context": "1,000,000",
+   "license": null,
+   "price_in": "0.15",
+   "price_out": "0.47",
+   "benchmarks": {
+    "UniClawBench": "69.6",
+    "AgenticVBench": "+22.3 vs Qwen3.5-Omni-Plus",
+    "WildClawBench-MM": "+36.5",
+    "OmniVideoBench": "+9.6"
+   },
+   "notes": "네이티브 옴니모달(텍스트·이미지·오디오·비디오 입력). Qwen3.8-Flash-Next 아키텍처 기반. 29개 평가 평균 25%+ 향상, 오디오 입력 단가 98%+ 인하 주장. 기술보고 arXiv 2609.25611(9/22).",
+   "sources": [
+    "https://www.alibabacloud.com/blog/qwen3-8-omni-flash-omni-senses--agentic-delivery-_603580",
+    "https://docs.qwencloud.com/models/qwen3-8-omni-flash"
+   ]
+  },
+  {
+   "name": "Qwen4-Max-Preview",
+   "date": "2026-11-11",
+   "api_id": "qwen4-max-preview",
+   "open_weights": false,
+   "params": "2.4T급 (Max)",
+   "context": "1,000,000",
+   "license": null,
+   "price_in": null,
+   "price_out": null,
+   "benchmarks": {},
+   "notes": "Token Plan 전용 프리뷰(할인). 2026-11-25 10:00(UTC+8) 은퇴, 이후 qwen4-max로 자동 라우팅.",
+   "sources": [
+    "https://docs.qwencloud.com/changelog/models"
+   ]
+  },
+  {
+   "name": "Qwen4-Max",
+   "date": "2026-11-16",
+   "api_id": "qwen4-max",
+   "open_weights": false,
+   "params": "2.4T total / 71B active + 328B N-gram 엠베딩 (Qwen3.8-Max 대비 활성 파라미터 25% 적음)",
+   "context": "1,000,000",
+   "license": null,
+   "price_in": "1.50",
+   "price_out": "4.50",
+   "benchmarks": {
+    "Work360": "52.69 (Qwen3.8-Max 47.74)",
+    "Code Arena": "6위 (2026-11)"
+   },
+   "notes": "Qwen4 첫 모델. 네이티브 비전(이미지·비디오). Qwen3.8-Max 대비 리스트가 25% 낮음($2/$6→$1.5/$4.5). 암시적 캐시 히트 $0.075. Work360에서 Qwen3.8-Max 대비 평균 과제 비용 약 60% 절감 주장. Max 계열 오픈웨이트 없음(소형 Qwen4 추후 오픈).",
+   "sources": [
+    "https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max",
+    "https://docs.qwencloud.com/developer-guides/getting-started/model-prices",
+    "https://www.datacamp.com/blog/qwen4-max"
+   ]
+  },
+  {
+   "name": "Qwen4-35B-A3B",
+   "date": "2026-12-04",
+   "api_id": "qwen4-35b-a3b",
+   "open_weights": true,
+   "params": "~35B 본체 + ~20.5B PLE 엠베딩(~56B total), ~3.8B active (256 experts, top-8)",
+   "context": "1,000,000",
+   "license": "Apache-2.0",
+   "price_in": "0.06",
+   "price_out": "0.36",
+   "benchmarks": {
+    "GPQA Diamond": "83.84% (BF16, Red Hat 자체 측정)"
+   },
+   "notes": "Qwen4 첫 오픈 모델(HF 12/3, API 12/4). 텍스트·이미지·비디오 입력. 캐시 히트 $0.003. 12/7 MTP 모듈 업데이트(본체 불변).",
+   "sources": [
+    "https://huggingface.co/blog/qwen4",
+    "https://docs.qwencloud.com/models/qwen4-35b-a3b",
+    "https://huggingface.co/RedHatAI/Qwen4-35B-A3B-MXFP4xFP8"
+   ]
+  },
+  {
+   "name": "Qwen-Audio-3.1-Understanding",
+   "date": "2026-12-08",
+   "api_id": "qwen-audio-3.1-understanding",
+   "open_weights": false,
+   "params": null,
+   "context": null,
+   "license": null,
+   "price_in": null,
+   "price_out": null,
+   "benchmarks": {},
+   "notes": "12월 상반기 Qwen 릴리스: 화자 귀속 전사·오디오 이해 모델(싱가포르·베이징).",
+   "sources": [
+    "https://docs.qwencloud.com/changelog/models"
+   ]
+  }
+ ],
+ "deepseek": [
+  {
+   "name": "DeepSeek-V4 (Preview: V4-Pro / V4-Flash)",
+   "date": "2026-04-24",
+   "api_id": "deepseek-v4-pro / deepseek-v4-flash",
+   "open_weights": true,
+   "params": "V4-Pro 1.6T total / 49B active; V4-Flash 284B total / 13B active",
+   "context": "1,000,000",
+   "license": "MIT (HF deepseek-ai/DeepSeek-V4-Pro, DeepSeek-V4-Flash, 2026-04-22/24)",
+   "price_in": "0.14 (Flash) / 1.74 (Pro) 캐시 미스 기준; 캐시 히트 0.028 / 0.145",
+   "price_out": "0.28 (Flash) / 3.48 (Pro)",
+   "benchmarks": {
+    "V4-Pro SWE-bench Verified": "80.6",
+    "V4-Pro Terminal-Bench 2.0": "67.9",
+    "V4-Pro HLE (w/o tools)": "37.7",
+    "V4-Pro Terminal-Bench 2.1": "72.1",
+    "V4-Flash Terminal-Bench 2.1": "61.8",
+    "V4-Flash HLE (w/o tools)": "34.8"
+   },
+   "notes": "1M 컨텍스트 기본화. 새 어텐션: 토큰 단위 압축 + DSA(DeepSeek Sparse Attention). thinking/non-thinking 이중 모드. Pro는 고급 컴퓨트 제약으로 Flash의 최대 12배 가격. deepseek-chat/deepseek-reasoner는 2026-07-24 폐지 예고(당시 V4-Flash로 라우팅). Alibaba QwenCloud에도 2026-05-11 등록.",
+   "sources": [
+    "https://deepseek.com/en/news/v4-preview",
+    "https://api-docs.deepseek.com/news/news260424",
+    "https://github.com/danielrosehill/Deepseek-4-Pricing-240426",
+    "https://www.reuters.com/world/china/deepseek-v4-chinese-ai-model-adapted-huawei-chips-2026-04-24/"
+   ]
+  },
+  {
+   "name": "DeepSeek-V4-Flash-0731 (Flash GA)",
+   "date": "2026-07-31",
+   "api_id": "deepseek-v4-flash",
+   "open_weights": true,
+   "params": "284B total / 13B active (프리뷰와 동일 구조, 재-포스트트레이닝)",
+   "context": "1,000,000",
+   "license": "MIT",
+   "price_in": "0.14 (캐시 미스, 8/16 전까지 평탄)",
+   "price_out": "0.28",
+   "benchmarks": {
+    "Terminal Bench 2.1": "82.7",
+    "NL2Repo": "54.2",
+    "DeepSWE": "54.4",
+    "Cybergym": "76.7",
+    "Toolathlon verified": "70.3",
+    "DSBench-FullStack": "68.7"
+   },
+   "notes": "V4-Flash 공식판(퍼블릭 베타). V4-Pro Preview를 능가한다고 주장. V4-Pro API/앱은 이날 변경 없음. 8/16 16:00 UTC부터 피크/오프피크제: 피크 $0.44/$1.32, 오프피크 $0.22/$0.66.",
+   "sources": [
+    "https://api-docs.deepseek.com/updates",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731"
+   ]
+  },
+  {
+   "name": "DeepSeek-V4-Pro-0813 (Pro GA)",
+   "date": "2026-08-13",
+   "api_id": "deepseek-v4-pro",
+   "open_weights": true,
+   "params": "1.6T total / 49B active (+ DSpark speculative decoding)",
+   "context": "1,000,000",
+   "license": "MIT",
+   "price_in": "1.32 피크 / 0.66 오프피크 (캐시 히트 0.044/0.022)",
+   "price_out": "3.96 피크 / 1.98 오프피크",
+   "benchmarks": {
+    "Terminal Bench 2.1": "87.9",
+    "HLE (w/o tools / w tools)": "42.7/60.0",
+    "DeepSWE": "62.7",
+    "Cybergym": "83.3",
+    "Toolathlon-Verified": "74.1",
+    "NL2Repo": "61.5"
+   },
+   "notes": "V4-Pro 정식(GA)판. reasoning effort low/high/max, 네이티브 Responses API(Codex). 가격 개편: 8/16 16:00 UTC부터 피크/오프피크(오프피크 50%), 피크 기준 V4-Flash $0.44/$1.32·V4-Pro $1.32/$3.96 — 일부 보도는 '최대 1,100% 인상'으로 표현.",
+   "sources": [
+    "https://api-docs.deepseek.com/news/news260813",
+    "https://api-docs.deepseek.com/updates",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+   ]
+  },
+  {
+   "name": "DeepSeek-V4-Flash-Vision-Exp",
+   "date": "2026-08-21",
+   "api_id": "deepseek-v4-flash-vision-exp",
+   "open_weights": null,
+   "params": "V4-Flash 기반 멀티모달 비전 실험판",
+   "context": "1,000,000",
+   "license": null,
+   "price_in": "Flash와 동일 요금",
+   "price_out": "Flash와 동일 요금",
+   "benchmarks": {
+    "Terminal Bench 2.1": "83.9",
+    "NL2Repo": "57.7",
+    "DeepSWE": "59.3",
+    "DSBench-Hard": "63.6"
+   },
+   "notes": "실험적 비전 이해 모델. 순수 텍스트 능력은 V4-Flash와 동등. 9/10 V4.1-Flash 출시와 함께 은퇴(레거시 ID는 라우팅).",
+   "sources": [
+    "https://api-docs.deepseek.com/updates"
+   ]
+  },
+  {
+   "name": "DeepSeek-V4.1-Flash",
+   "date": "2026-09-10",
+   "api_id": "deepseek-flash",
+   "open_weights": true,
+   "params": "552B backbone MoE + 196B Engram(약 763B total); Causal Encoder-Decoder, prefill 8B / decode 16B active",
+   "context": "1,000,000 (최대 출력 384K)",
+   "license": "MIT",
+   "price_in": "0.30 피크 / 0.15 오프피크 (캐시 히트 0.006/0.003)",
+   "price_out": "1.20 피크 / 0.60 오프피크",
+   "benchmarks": {
+    "GPQA Diamond": "90.9",
+    "Terminal-Bench 2.1": "90.6",
+    "DeepSWE v1.1": "74.2",
+    "Codeforces Rating": "3471",
+    "HLE": "36.8 (39.1 pure-text)",
+    "CyberGym": "88.1"
+   },
+   "notes": "신규 CED 아키텍처·CSA2, KV cache를 HBM 1/4·SSD 1/8로 축소(토큰당 890B). 네이티브 멀티모달. V4-Flash/V4-Flash-Vision-Exp 은퇴. 당초 9/14부터 V4-Pro 요청을 V4.1-Flash로 라우팅·단계적 폐지 예고 후, 사용자 요청으로 V4-Pro API 서비스 유지로 번복. 가격 9/10 04:00 UTC 인하.",
+   "sources": [
+    "https://api-docs.deepseek.com/news/news260910",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+    "https://api-docs.deepseek.com/updates"
+   ]
+  },
+  {
+   "name": "DeepSeek-V4.1-Flash-1017",
+   "date": "2026-10-17",
+   "api_id": "deepseek-flash",
+   "open_weights": true,
+   "params": "552B MoE (1017 스냅샷)",
+   "context": "1,000,000",
+   "license": "MIT",
+   "price_in": "0.30 피크 / 0.15 오프피크",
+   "price_out": "1.20 피크 / 0.60 오프피크",
+   "benchmarks": {
+    "HLE (w/o tools)": "42.6 (44.0 pure-text)",
+    "DeepSWE v1.1": "77.0",
+    "Terminal-Bench 4.0": "42.3",
+    "NL2Repo-Bench": "68.2",
+    "Apex Bench v1.1": "72.1",
+    "Automation-Bench": "60.5"
+   },
+   "notes": "셀프 피드백 RL로 개선, 과제 런타임·출력길이 단축. 가격 변동 없음. 같은 날 자체 검색 API 공개.",
+   "sources": [
+    "https://api-docs.deepseek.com/updates"
+   ]
+  },
+  {
+   "name": "DeepSeek-V4.1-Flash-1214",
+   "date": "2026-12-14",
+   "api_id": "deepseek-flash",
+   "open_weights": true,
+   "params": "552B MoE (1214 스냅샷)",
+   "context": "1,000,000",
+   "license": "MIT",
+   "price_in": "0.30 피크 / 0.15 오프피크",
+   "price_out": "1.20 피크 / 0.60 오프피크",
+   "benchmarks": {
+    "Terminal Bench 4.1": "61.1",
+    "OSWorld V2.1": "83.3",
+    "THU-ResearchMath": "65.7",
+    "Terminal Bench Science 0.1": "46.5"
+   },
+   "notes": "NVIDIA GPU와 Huawei Ascend 950DT에서 공동 학습. 병렬 툴콜로 대기시간 단축, Computer Use 강화. 가격 동일. (QwenCloud에는 12/15 등록, 12/22 적용 예고)",
+   "sources": [
+    "https://api-docs.deepseek.com/updates",
+    "https://docs.qwencloud.com/changelog/model-updates/118997"
+   ]
+  }
+ ],
+ "other_zh": [
+  {
+   "lab": "Moonshot AI (Kimi)",
+   "model": "Kimi K2.5",
+   "date": "2026-01-27",
+   "price_note": "$0.60 입력 / $3.00 출력 (Moonshot 리스트가, 262K 컨텍스트, 네이티브 멀티모달)",
+   "source": "https://impulse.viveshy.com/models/moonshot/kimi-k2-5"
+  },
+  {
+   "lab": "Moonshot AI (Kimi)",
+   "model": "Kimi K3",
+   "date": "2026-07-16",
+   "price_note": "2.8T MoE/104B active, 1M 컨텍스트, 오픈웨이트(가중치 7/27 공개) · $3.00 / $15.00, 캐시 입력 $0.30",
+   "source": "https://kimi.ai/blog/kimi-k3"
+  },
+  {
+   "lab": "Moonshot AI (Kimi)",
+   "model": "Kimi K3.1 Pro",
+   "date": "2026-11-04",
+   "price_note": "K3 대규모 포스트트레이닝판(3T급 오픈웨이트), Terminal-Bench 4.0 65.7% · 가격은 K3보다 낮음(1/3 수준 보도)",
+   "source": "https://docs.qwencloud.com/changelog/models"
+  },
+  {
+   "lab": "Moonshot AI (Kimi)",
+   "model": "Kimi K3.2 Flash",
+   "date": "2026-12-22",
+   "price_note": "첫 Flash 모델, 1M 컨텍스트 · 예고 가격 $0.30 / $1.20 (출시 시점 API·가중치 미공개)",
+   "source": "https://llmsranked.com/news/kimi-k3-2-flash-launch"
+  },
+  {
+   "lab": "Zhipu / Z.ai",
+   "model": "GLM-5",
+   "date": "2026-02-11",
+   "price_note": "744B/40B active MoE, MIT · $1.00 / $3.20 (200K 컨텍스트)",
+   "source": "https://huggingface.co/blog/mlabonne/glm-5"
+  },
+  {
+   "lab": "Zhipu / Z.ai",
+   "model": "GLM-5.3-Flash",
+   "date": "2026-08-26",
+   "price_note": "320B-A18B, 네이티브 멀티모달, MIT, 1M 컨텍스트(사전 공개명 Ox Alpha) · $0.15 / $0.50, 캐시 $0.03",
+   "source": "https://llm-stats.com/blog/research/glm-5.3-flash-launch"
+  },
+  {
+   "lab": "Zhipu / Z.ai",
+   "model": "GLM-5.4",
+   "date": "2026-12-04",
+   "price_note": "약 750B, Loop Transformer 기반 · $1.40 / $4.40, 캐시 $0.26",
+   "source": "https://docs.z.ai/guides/overview/pricing?lang=en"
+  },
+  {
+   "lab": "MiniMax",
+   "model": "MiniMax M3",
+   "date": "2026-06-01",
+   "price_note": "~428B/23B active, 1M 컨텍스트, 오픈웨이트 · $0.30 / $1.20 (영구 50% 할인 적용가, 정가 $0.60/$2.40)",
+   "source": "https://minimax.io/blog/minimax-m3"
+  },
+  {
+   "lab": "MiniMax",
+   "model": "MiniMax M4",
+   "date": "2026-12-03",
+   "price_note": "2.74T/66B active, 네이티브 멀티모달, 1M 컨텍스트; 가중치는 추후 공개 예정",
+   "source": "https://minimax.io/blog/m4"
+  },
+  {
+   "lab": "ByteDance (Doubao/Seed)",
+   "model": "Doubao-Seed-2.0-Pro",
+   "date": "2026-02-14",
+   "price_note": "Pro/Lite/Mini/Code 4종 · Pro $0.47 / $2.37 (약 262K 컨텍스트)",
+   "source": "https://news.yahoo.com/china-bytedance-releases-doubao-2-070756849.html"
+  },
+  {
+   "lab": "Tencent (Hunyuan)",
+   "model": "Hunyuan Hy3",
+   "date": "2026-07-06",
+   "price_note": "295B/21B active, 256K, Apache-2.0 · 약 $0.14 / $0.58",
+   "source": "https://tencent.com/en-us/articles/2202386.html"
+  },
+  {
+   "lab": "Tencent (Hunyuan)",
+   "model": "Hy4 preview → Hy4.1 flash",
+   "date": "2026-08-28 (Hy4 preview) / 2026-12-24 (Hy4.1 flash)",
+   "price_note": "Hy4.1 flash: 220B/약 12B active, 1M 컨텍스트, 오픈웨이트(INT4 포함) · 전대와 동일 CNY 0.5 / CNY 2",
+   "source": "https://finance.sina.com.cn/roll/2026-12-24/doc-inkffsni7570180.shtml"
+  },
+  {
+   "lab": "Baidu (ERNIE)",
+   "model": "ERNIE 5.5 Flash Preview",
+   "date": "2026-11-11",
+   "price_note": "280B/14B active, 1M 컨텍스트, Apache-2.0 가중치(11/23) · ¥1 / ¥4 (약 $0.28 / $1.13)",
+   "source": "https://ernie.baidu.com/release/ernie-5-5-flash-preview"
+  }
+ ],
+ "price_notes": [
+  "2026-04-24 DeepSeek V4 프리뷰: V4-Flash $0.14/$0.28, V4-Pro $1.74/$3.48(같은 캐시 미스 기준). Pro는 '고급 컴퓨트 제약'으로 Flash의 최대 12배 가격이었고, Ascend 950 대량 공급 후 인하 예고.",
+  "2026-05-22~23 DeepSeek V4-Pro 75% 영구 인하: 위안화 기준 1M 토큰당 0.1~24위안 → 0.025~6위안(사용 유형별, 약 $0.0035~$0.83). 달러 환산 $0.435 입력 / $0.87 출력. 원래 5/31 만료 예정이던 한시 할인을 상설화.",
+  "2026-08-13 발표·08-16 16:00 UTC 시행: DeepSeek이 피크/오프피크 요금제 도입과 동시에 사실상 대폭 인상. 피크 V4-Flash $0.44/$1.32(오프피크 $0.22/$0.66), V4-Pro $1.32/$3.96(오프피크 $0.66/$1.98). 언론은 '최대 1,100% 인상'으로 보도. 피크는 01:00–04:00, 06:00–10:00 UTC(주중).",
+  "2026-09-10 DeepSeek V4.1-Flash와 함께 재인하: deepseek-flash $0.30/$1.20(피크), $0.15/$0.60(오프피크), 캐시 히트 $0.006/$0.003 — 8월 피크 대비 32% 낮음. 해외(OpenRouter 등)에서도 V4.1-Flash $0.15/$0.60 수준 보도.",
+  "Qwen 가격 인하: Qwen3.5-Plus $0.40/$2.40 → Qwen3.6-Plus $0.50/$3.00(인상) → Qwen3.7-Plus $0.40/$1.60(리스트가, 출시 당시 20% 할인 표기)로 Plus 라인가를 되돌림. Qwen3.7-Flash는 32K 이하 구간 $0.03/$0.13까지 내려감.",
+  "Qwen Max 라인: Qwen3.7-Max $2.50/$7.50 → Qwen3.8-Max $2.00/$6.00 → Qwen4-Max $1.50/$4.50(전세대 대비 25% 낮음, 활성 파라미터 95B→71B). Qwen4-Max는 Work360에서 평균 과제 비용 약 60% 절감을 주장.",
+  "Qwen Flash/소형: Qwen3.8-Flash $0.15/$0.47, Qwen3.8-Omni-Flash $0.15/$0.47(오디오·영상 입력 단가 93~98% 인하 주장), Qwen4-35B-A3B $0.06/$0.36(캐시 히트 $0.003). Qwen3.8-Flash-Next는 학습비용이 Qwen3.7-Plus의 약 1/9이라고 밝힘.",
+  "타사 2026 가격대: Kimi K3 $3/$15(7월) → Kimi K3.2 Flash $0.30/$1.20(12월 예고); GLM-5 $1/$3.20 → GLM-5.3-Flash $0.15/$0.50 → GLM-5.4 $1.40/$4.40; MiniMax M3 $0.30/$1.20(영구 50% 할인); Doubao-Seed-2.0-Pro $0.47/$2.37; Hunyuan Hy3 약 $0.14/$0.58, Hy4.1 flash ¥0.5/¥2; ERNIE 5.5 Flash ¥1/¥4.",
+  "부가 요금 변화: DeepSeek은 2026-11-18 12:00(베이징)부터 서버사이드 검색·웹페치 툴 호출을 별도 과금하지 않고 모델 토큰 사용량으로 청구. QwenCloud는 2026-12-18부터 DeepSeek 5개 모델 ID의 오프피크 시간대를 확대(단가 동일)."
+ ],
+ "sources": [
+  {
+   "url": "https://www.alibabacloud.com/blog/602864",
+   "title": "Qwen3-Coder-Next: Pushing Small Hybrid Models on Agentic Coding (Alibaba Cloud Blog)"
+  },
+  {
+   "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
+   "title": "Qwen/Qwen3-Coder-Next (Hugging Face)"
+  },
+  {
+   "url": "https://www.alibabacloud.com/blog/602894",
+   "title": "Qwen3.5: Towards Native Multimodal Agents (Alibaba Cloud Blog)"
+  },
+  {
+   "url": "https://huggingface.co/blog/mlabonne/qwen35",
+   "title": "Qwen3.5: Nobody Agrees on Attention Anymore (HF Blog, 2026-02-17)"
+  },
+  {
+   "url": "https://www.alibabacloud.com/blog/alibaba-unveils-qwen3-6-plus-to-accelerate-agentic-ai-deployment-for-enterprises-and-alibaba%E2%80%99s-ai-applications_603005",
+   "title": "Qwen3.6-Plus: Towards Real World Agents (Alibaba Cloud Blog)"
+  },
+  {
+   "url": "https://benchlm.ai/models/qwen3-6-plus",
+   "title": "Qwen3.6 Plus Benchmark Scores (benchlm.ai)"
+  },
+  {
+   "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+   "title": "Qwen/Qwen3.6-35B-A3B (Hugging Face)"
+  },
+  {
+   "url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+   "title": "Qwen/Qwen3.6-27B (Hugging Face)"
+  },
+  {
+   "url": "https://www.alibabacloud.com/blog/qwen3-7-the-agent-frontier_603154",
+   "title": "Qwen3.7: The Agent Frontier (Alibaba Cloud Blog)"
+  },
+  {
+   "url": "https://docs.qwencloud.com/models/qwen3-7-max",
+   "title": "qwen3.7-max (QwenCloud Docs)"
+  },
+  {
+   "url": "https://www.alibabacloud.com/blog/qwen3-7-plus-multimodal-agent-intelligence_603206",
+   "title": "Qwen3.7-Plus: Multimodal Agent Intelligence (Alibaba Cloud Blog)"
+  },
+  {
+   "url": "https://docs.qwencloud.com/models/qwen3-7-plus",
+   "title": "qwen3.7-plus (QwenCloud Docs)"
+  },
+  {
+   "url": "https://docs.qwencloud.com/models/qwen3-7-flash",
+   "title": "qwen3.7-flash (QwenCloud Docs)"
+  },
+  {
+   "url": "https://www.alibabacloud.com/blog/qwen3-8-max-a-new-bar-for-coding-and-cowork_603421",
+   "title": "Qwen3.8-Max: A New Bar for Coding and Cowork (Alibaba Cloud Blog)"
+  },
+  {
+   "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+   "title": "Qwen/Qwen3.8-2.4T-A95B (Hugging Face model card, Qwen3.8-Max 오픈웨이트)"
+  },
+  {
+   "url": "https://docs.qwencloud.com/models/qwen3-8-max",
+   "title": "qwen3.8-max (QwenCloud Docs)"
+  },
+  {
+   "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+   "title": "Qwen/Qwen3.8-27B (Hugging Face)"
+  },
+  {
+   "url": "https://www.alibabacloud.com/blog/qwen3-8-flash-next-a-new-architecture-towards-ultimate-cost-efficiency_603501",
+   "title": "Qwen3.8-Flash-Next: A New Architecture, Towards Ultimate Cost-Efficiency (Alibaba Cloud Blog)"
+  },
+  {
+   "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+   "title": "Qwen/Qwen3.8-Flash-Next (Hugging Face)"
+  },
+  {
+   "url": "https://docs.qwencloud.com/models/qwen3-8-flash",
+   "title": "qwen3.8-flash (QwenCloud Docs)"
+  },
+  {
+   "url": "https://www.alibabacloud.com/blog/qwen3-8-omni-flash-omni-senses--agentic-delivery-_603580",
+   "title": "Qwen3.8-Omni-Flash: Omni Senses. Agentic Delivery. (Alibaba Cloud Blog)"
+  },
+  {
+   "url": "https://docs.qwencloud.com/models/qwen3-8-omni-flash",
+   "title": "qwen3.8-omni-flash (QwenCloud Docs)"
+  },
+  {
+   "url": "https://docs.qwencloud.com/changelog/models",
+   "title": "QwenCloud Model Releases changelog (2026)"
+  },
+  {
+   "url": "https://docs.qwencloud.com/developer-guides/getting-started/model-prices",
+   "title": "QwenCloud Model pricing (USD list prices)"
+  },
+  {
+   "url": "https://docs.qwencloud.com/developer-guides/getting-started/latest-model",
+   "title": "Latest model: Qwen4-Max (QwenCloud Docs)"
+  },
+  {
+   "url": "https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max",
+   "title": "Alibaba Unveils Qwen4-Max (Press Release, 2026-11-16)"
+  },
+  {
+   "url": "https://www.datacamp.com/blog/qwen4-max",
+   "title": "Qwen4-Max: Features, Benchmarks, Pricing, and Access (DataCamp)"
+  },
+  {
+   "url": "https://huggingface.co/blog/qwen4",
+   "title": "Welcome Qwen 4: Cutting-edge intelligence on-device (HF Blog, 2026-12-04)"
+  },
+  {
+   "url": "https://docs.qwencloud.com/models/qwen4-35b-a3b",
+   "title": "qwen4-35b-a3b (QwenCloud Docs)"
+  },
+  {
+   "url": "https://huggingface.co/RedHatAI/Qwen4-35B-A3B-MXFP4xFP8",
+   "title": "RedHatAI/Qwen4-35B-A3B-MXFP4xFP8 (BF16 기준 GPQA Diamond 83.84%)"
+  },
+  {
+   "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b",
+   "title": "Qwen4-35B-A3B on vLLM: Day-0 Support (architecture details)"
+  },
+  {
+   "url": "https://deepseek.com/en/news/v4-preview",
+   "title": "DeepSeek-V4 Preview: Entering the Era of Affordable Million-Token Context"
+  },
+  {
+   "url": "https://api-docs.deepseek.com/news/news260424",
+   "title": "DeepSeek V4 Preview Release (DeepSeek API Docs News)"
+  },
+  {
+   "url": "https://api-docs.deepseek.com/updates",
+   "title": "DeepSeek API Change Log (2026 entries)"
+  },
+  {
+   "url": "https://api-docs.deepseek.com/quick_start/pricing",
+   "title": "DeepSeek Models & Pricing (current, 2026-12)"
+  },
+  {
+   "url": "https://api-docs.deepseek.com/news/news260813",
+   "title": "DeepSeek-V4-Pro GA Release (2026-08-13)"
+  },
+  {
+   "url": "https://api-docs.deepseek.com/news/news260910",
+   "title": "DeepSeek-V4.1-Flash: Smarter, Faster, More Efficient (2026-09-10)"
+  },
+  {
+   "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+   "title": "deepseek-ai/DeepSeek-V4.1-Flash (HF model card, MIT)"
+  },
+  {
+   "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731",
+   "title": "deepseek-ai/DeepSeek-V4-Flash-0731 (HF model card, MIT)"
+  },
+  {
+   "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
+   "title": "deepseek-ai/DeepSeek-V4-Pro-0813 (HF model card, MIT)"
+  },
+  {
+   "url": "https://github.com/danielrosehill/Deepseek-4-Pricing-240426",
+   "title": "DeepSeek V4 pricing snapshot (2026-04-24)"
+  },
+  {
+   "url": "https://www.reuters.com/world/china/chinas-deepseek-make-permanent-75-price-cut-flagship-v4pro-ai-model-2026-05-23/",
+   "title": "China's DeepSeek to make permanent 75% price cut on flagship V4-Pro (Reuters, 2026-05-23)"
+  },
+  {
+   "url": "https://www.reuters.com/world/china/deepseek-v4-chinese-ai-model-adapted-huawei-chips-2026-04-24/",
+   "title": "DeepSeek V4 launch / Huawei Ascend (Reuters, 2026-04-24)"
+  },
+  {
+   "url": "https://techjacksolutions.com/ai-tools/deepseek/deepseek-v4-flash",
+   "title": "DeepSeek V4 Flash 0731 specs, price and the AI price war"
+  },
+  {
+   "url": "https://ofox.ai/blog/deepseek-api-price-increase-new-rates-peak-hours-cache-cost-2026",
+   "title": "DeepSeek API price increase (2026-08-16 peak/off-peak rates)"
+  },
+  {
+   "url": "https://felloai.com/deepseek-r2",
+   "title": "DeepSeek R2 status (not launched as of 2026-12-14)"
+  },
+  {
+   "url": "https://kimi.ai/blog/kimi-k3",
+   "title": "Kimi K3: Open Frontier Intelligence (Moonshot AI)"
+  },
+  {
+   "url": "https://kimi.com/en/resources/kimi-k3-pricing",
+   "title": "Kimi K3 Pricing Explained (Moonshot AI)"
+  },
+  {
+   "url": "https://llmsranked.com/news/kimi-k3-2-flash-launch",
+   "title": "Moonshot AI releases Kimi K3.2 Flash (2026-12-22)"
+  },
+  {
+   "url": "https://huggingface.co/blog/mlabonne/glm-5",
+   "title": "GLM-5: China's First Public AI Company Ships a Frontier Model (HF Blog, 2026-02-11)"
+  },
+  {
+   "url": "https://llm-stats.com/blog/research/glm-5.3-flash-launch",
+   "title": "GLM-5.3-Flash: Multimodal GLM-5 at Flash Price"
+  },
+  {
+   "url": "https://docs.z.ai/guides/overview/pricing?lang=en",
+   "title": "Z.ai Pricing (GLM-5.4, GLM-5.3-Flash)"
+  },
+  {
+   "url": "https://minimax.io/blog/minimax-m3",
+   "title": "MiniMax M3: Frontier Coding, 1M Context, Native Multimodality"
+  },
+  {
+   "url": "https://platform.minimax.io/docs/pricing/overview",
+   "title": "MiniMax Pricing Overview"
+  },
+  {
+   "url": "https://minimax.io/blog/m4",
+   "title": "MiniMax M4: The Intelligence Frontier Under Compute Constraints"
+  },
+  {
+   "url": "https://news.yahoo.com/china-bytedance-releases-doubao-2-070756849.html",
+   "title": "China's ByteDance releases Doubao 2.0 AI model (Reuters via Yahoo, 2026-02-14)"
+  },
+  {
+   "url": "https://research.doubao.com/en/seed2",
+   "title": "ByteDance Seed 2.0 (official)"
+  },
+  {
+   "url": "https://tencent.com/en-us/articles/2202386.html",
+   "title": "Tencent Hunyuan Officially Releases Hy3 (2026-07-06/07)"
+  },
+  {
+   "url": "https://finance.sina.com.cn/roll/2026-12-24/doc-inkffsni7570180.shtml",
+   "title": "Tencent Hy4.1 flash 공개·오픈소스 (2026-12-24)"
+  },
+  {
+   "url": "https://ernie.baidu.com/release/ernie-5-5-flash-preview",
+   "title": "Introducing ERNIE 5.5 Flash Preview (Baidu ERNIE)"
+  },
+  {
+   "url": "https://artificialanalysis.ai/models/ernie-5-5-flash",
+   "title": "ERNIE 5.5 Flash Preview pricing (Artificial Analysis)"
+  }
+ ],
+ "status_notes": [
+  "DeepSeek-R2: 2026-12 말까지 미출시이며 DeepSeek이 공식 확인한 바 없음(명칭·날짜 미확정).",
+  "DeepSeek-V5: 2026년 내 미출시. 2026-11 언론 보도는 Huawei Ascend 950 기반 2027년 출시설, 12월 전문가 콜 요약은 2027년 1분기 추정(비공식).",
+  "DeepSeek은 2026년 중 별도의 'reasoning 전용' 신규 모델을 내지 않았고, thinking/non-thinking과 reasoning effort(low/high/max, V4.1-Flash는 1–100)로 통합.",
+  "Qwen: 2026년 1~7월 라인업은 Qwen3-Coder-Next(1/30) → Qwen3.5(2월) → Qwen3.6(4월) → Qwen3.7(5~7월) 순이며, Sep–Dec은 Qwen3.8-Omni-Flash(9/18), Qwen4-Max-Preview(11/11), Qwen4-Max(11/16), Qwen4-35B-A3B(12/4), Qwen-Audio-3.1-Understanding(12/8)으로 이어짐. Qwen3.8-Flash-Next 오픈웨이트는 2026-08-24 공개(HF).",
+  "일부 2차 자료의 Qwen3.8-Flash-Next '12/15 오픈웨이트' 언급은 공식 자료에서 확인되지 않음(블로그·HF 모두 8월)."
+ ]
+}

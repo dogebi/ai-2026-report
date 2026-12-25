@@ -163,8 +163,8 @@ def render_timeline(rows):
 # ───────────────────────── 표 ─────────────────────────
 def release_table(rows, vendor_color, price_mode="usd"):
     h = ['<div class="tbl-scroll"><table><thead><tr>',
-         '<th style="width:80px">날짜</th><th>모델</th><th style="width:120px">입력 /M</th>',
-         '<th style="width:110px">출력 /M</th><th style="width:150px">컨텍스트</th><th>대표 벤치마크</th>',
+         '<th style="width:84px">날짜</th><th style="min-width:250px">모델</th><th style="width:130px">입력 /M</th>',
+         '<th style="width:120px">출력 /M</th><th style="width:120px">컨텍스트</th><th style="min-width:220px">대표 벤치마크</th>',
          "</tr></thead><tbody>"]
     for r in rows:
         name = r.get("name")
@@ -179,7 +179,7 @@ def release_table(rows, vendor_color, price_mode="usd"):
         elif r.get("open_weights") is False:
             sub.append("가중치 비공개")
         if r.get("license"):
-            sub.append(e(r["license"]))
+            sub.append("라이선스 " + e(r["license"]))
         notes = r.get("notes") or ""
         ctx = short(r.get("context_window") or r.get("context") or "—", 46)
         h.append("<tr>")
@@ -226,11 +226,14 @@ price_series = [
     {"name": "Claude Fable (출력 $/M)", "color": V["cla"], "dash": True, "points": [
         ["2026-06-09", "Fable 5", 50], ["2026-09-15", "Fable 5.1", 50], ["2026-11-09", "Fable 5.2", 40]]},
     {"name": "DeepSeek (출력 $/M)", "color": V["ds"], "points": [
-        ["2026-08-13", "V4-Pro (피크)", 3.96], ["2026-09-10", "V4.1-Flash (피크)", 1.2]]},
-    {"name": "Qwen (출력 $/M)", "color": V["qwen"], "points": [
-        ["2026-08-03", "Qwen3.8 Max", 6], ["2026-09-02", "Qwen3.8 Max 0902", 6]]},
-    {"name": "Qwen Flash Next (출력 $/M)", "color": V["qwen"], "dash": True, "points": [
-        ["2026-12-15", "Qwen3.8 Flash Next", 0.5]]},
+        ["2026-04-24", "V4-Pro", 3.48], ["2026-08-13", "V4-Pro GA 피크", 3.96],
+        ["2026-09-10", "V4.1-Flash 피크", 1.2]]},
+    {"name": "Qwen Max (출력 $/M)", "color": V["qwen"], "points": [
+        ["2026-05-21", "Qwen3.7-Max", 7.5], ["2026-08-03", "Qwen3.8-Max", 6.0],
+        ["2026-11-16", "Qwen4-Max", 4.5]]},
+    {"name": "Qwen Flash·소형 (출력 $/M)", "color": V["qwen"], "dash": True, "points": [
+        ["2026-07-25", "Qwen3.7-Flash", 0.8], ["2026-08-26", "Qwen3.8-Flash", 0.47],
+        ["2026-12-04", "Qwen4-35B-A3B", 0.36]]},
 ]
 
 cost_bars = [
@@ -240,8 +243,8 @@ cost_bars = [
     {"name": "Claude Fable 5.2", "cin": 8, "cout": 40, "c": V["cla"]},
     {"name": "Claude Haiku 5.5", "cin": 0.1, "cout": 0.5, "c": V["cla"]},
     {"name": "DeepSeek V4.1-Flash", "cin": 0.3, "cout": 1.2, "c": V["ds"]},
-    {"name": "Qwen3.8 Max", "cin": 2, "cout": 6, "c": V["qwen"]},
-    {"name": "Qwen3.8 Flash Next", "cin": 0.15, "cout": 0.5, "c": V["qwen"]},
+    {"name": "Qwen4-Max", "cin": 1.5, "cout": 4.5, "c": V["qwen"]},
+    {"name": "Qwen4-35B-A3B", "cin": 0.06, "cout": 0.36, "c": V["qwen"]},
 ]
 
 bench_metrics = {
@@ -250,15 +253,15 @@ bench_metrics = {
         ["GPT-6.3 Astra", 96.6, V["gpt"], "시스템 카드, no tools"],
         ["Claude Fable 5.2", None, V["cla"], ""],
         ["DeepSeek V4.1-Flash", 90.9, V["ds"], "자사 보고"],
-        ["Qwen3.8 Max", 92.8, V["qwen"], "Artificial Analysis"],
-        ["Qwen3.8 Flash Next", 91.7, V["qwen"], "3자 리스팅(미검증)"],
+        ["Qwen3.8-Max", 92.8, V["qwen"], "Artificial Analysis"],
+        ["Qwen4-35B-A3B", 83.84, V["qwen"], "Red Hat 자체 측정"],
     ],
     "Terminal-Bench (최신 버전)": [
         ["GPT-6.3 Astra (TB 4.1)", 67.3, V["gpt"], ""],
         ["Claude Opus 5.6 (TB 4.1)", 73.0, V["cla"], ""],
         ["Claude Fable 5.2 (TB-Science)", 74.6, V["cla"], "버전 다름"],
         ["DeepSeek V4.1-Flash (TB 2.1)", 90.6, V["ds"], "버전 다름 · 자사 보고"],
-        ["Qwen3.8 Max (TB 2.1)", 88.8, V["qwen"], "버전 다름 · AA"],
+        ["Qwen3.8-Max (TB 2.1)", 86.6, V["qwen"], "버전 다름 · 자사 보고"],
     ],
     "SWE-bench Pro": [
         ["Claude Fable 5.2", 93.0, V["cla"], ""],
@@ -266,14 +269,16 @@ bench_metrics = {
         ["Claude Sonnet 5.5", 81.3, V["cla"], ""],
         ["GPT-5.5", 58.6, V["gpt"], ""],
         ["GPT-5.6 Sol (SWE Pro 아님·참고)", None, V["gpt"], ""],
-        ["Qwen3.8 Flash Next", 62.5, V["qwen"], "3자(미검증)"],
+        ["Qwen3.8-Max", 67.7, V["qwen"], "자사 보고"],
+        ["Qwen3.8-Flash-Next", 62.5, V["qwen"], "오픈웨이트"],
     ],
     "HLE (도구 사용 포함)": [
         ["Claude Fable 5.2", 74.2, V["cla"], ""],
         ["Claude Opus 5.5", 67.7, V["cla"], ""],
         ["GPT-6 Astra", 52.1, V["gpt"], "5.4 Pro 기준 — 참고"],
         ["DeepSeek V4.1-Flash", 63.9, V["ds"], "자사 보고"],
-        ["Qwen3.8 Max", 43.1, V["qwen"], "도구 없음 · AA"],
+        ["Qwen3.8-Max", 41.4, V["qwen"], "Qwen3.7-Max 기준"],
+        ["DeepSeek V4-Pro (no tools)", 42.7, V["ds"], "자사 보고"],
     ],
 }
 
@@ -320,6 +325,7 @@ themes_gpt = gpt.get("themes", [])
 themes_cla = cla.get("themes", [])
 themes_gpu = gpu.get("trends", [])
 price_notes = cn.get("price_notes", [])
+status_notes = cn.get("status_notes", [])
 
 # ───────────────────────── HTML 조립 ─────────────────────────
 CSS = """
@@ -359,7 +365,7 @@ p{margin:10px 0}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .keypoint{border-left:3px solid var(--ink);padding:2px 0 2px 14px;margin:14px 0}
 .tbl-scroll{overflow-x:auto;margin:12px 0 6px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-table{border-collapse:collapse;width:100%;min-width:900px;font-size:13.5px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:1060px;font-size:13.5px;background:var(--panel)}
 th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
    font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}
 td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -468,7 +474,7 @@ function drawBars(box, items, opts){
   const log = !!opts.log, pct = !!opts.pct;
   const rows = items.filter(d => d[1] !== null && d[1] !== undefined);
   const n = rows.length;
-  const W = 1000, rowH = 30, L = 220, R = 92, T = 8, B = 26;
+  const W = 1000, rowH = 30, L = 210, R = 250, T = 8, B = 26;
   const H = T + n*rowH + B;
   const maxV = Math.max(...rows.map(r => r[1]));
   const scale = v => {
@@ -483,9 +489,8 @@ function drawBars(box, items, opts){
     const w = Math.max(1.5, Math.min(1, scale(r[1])) * plotW);
     const bar = svg('rect', {x:L, y:yy+6, width:w, height:rowH-12, fill:r[2] || '#3f4a5a'});
     kids.push(bar);
-    const label = pct ? (r[1] + '%') : (opts.money ? '$' + r[1] : r[1] + (opts.unit||''));
-    kids.push(svg('text', {x:L+w+8, y:yy+rowH/2+4, 'font-size':12, fill:r[2]||'#17191d', 'font-weight':600}, [label]));
-    if (r[3]) kids.push(svg('text', {x:W-4, y:yy+rowH/2+4, 'text-anchor':'end', 'font-size':10.5, fill:'#5c6672'}, [r[3]]));
+    const label = (pct ? (r[1] + '%') : (opts.money ? '$' + r[1] : r[1] + (opts.unit||''))) + (r[3] ? '  ·  ' + r[3] : '');
+    kids.push(svg('text', {x:L+w+8, y:yy+rowH/2+4, 'font-size':11.5, fill:r[2]||'#17191d', 'font-weight':600}, [label]));
     if (i < n-1) kids.push(svg('line', {x1:L, x2:W-R, y1:yy+rowH, y2:yy+rowH, stroke:'#f0f1f3'}));
   });
   return svg('svg', {viewBox:'0 0 '+W+' '+H, role:'img'}, kids);
@@ -495,7 +500,7 @@ function drawBars(box, items, opts){
 function drawCost(box, rows){
   const W = 1000, rowH = 42, L = 190, R = 150, T = 14, B = 26;
   const H = T + rows.length*rowH + B;
-  const lo = Math.log10(0.08), hi = Math.log10(60);
+  const lo = Math.log10(0.045), hi = Math.log10(60);
   const plotW = W - L - R;
   const x = v => L + (Math.log10(v) - lo) / (hi - lo) * plotW;
   const kids = [];
@@ -512,7 +517,6 @@ function drawCost(box, rows){
     kids.push(svg('text', {x:W-R+10, y:yy+15, 'font-size':11.5, fill:'#17191d'}, ['입력 $'+r.cin]));
     kids.push(svg('text', {x:W-R+10, y:yy+31, 'font-size':11.5, fill:'#5c6672'}, ['출력 $'+r.cout]));
   });
-  kids.push(svg('text', {x:W-R+10, y:H-8, 'font-size':11, fill:'#5c6672'}, ['진한 막대 = 입력, 옅은 막대 = 출력']));
   return svg('svg', {viewBox:'0 0 '+W+' '+H, role:'img'}, kids);
 }
 
@@ -628,7 +632,7 @@ body = f"""
   {themes_html(themes_cla)}
 
   <h2 id="cn"><span class="num">04</span>중국 — Qwen과 DeepSeek</h2>
-  <p class="lead">2026년 중국 프런티어 랩의 공통 특징은 <b>1M 컨텍스트의 표준화</b>, <b>오픈웨이트 기본값</b>, 그리고 <b>출력 단가 1/16~1/40</b>의 가격 경쟁이었다. Qwen은 최상위 Max만 비공개로 남기고 Flash·소형 모델은 오픈웨이트로 냈고, DeepSeek은 V4를 프리뷰(4월) → V4-Flash GA(7/31) → V4-Pro GA(8/13) → V4.1-Flash(9/10) 순서로 단계적으로 굴렸다.</p>
+  <p class="lead">2026년 중국 프런티어 랩의 공통 특징은 <b>1M 컨텍스트의 표준화</b>, <b>오픈웨이트 기본값</b>, 그리고 <b>출력 단가 1/16~1/40</b>의 가격 경쟁이었다. Qwen은 Qwen3.5(2월) → 3.6(4월) → 3.7(5~7월) → 3.8(8~9월) → Qwen4(11~12월)로 10개월에 다섯 번 세대를 넘기며 Max를 제외한 대부분을 오픈웨이트로 냈고(Qwen3.8-Max조차 가중치를 공개), DeepSeek은 V4 프리뷰(4/24) → V4-Flash GA(7/31) → V4-Pro GA(8/13) → V4.1-Flash(9/10) → 스냅샷 1017·1214로 다듬었다. DeepSeek-R2/V5는 2026년에 나오지 않았다.</p>
 
   <h3>Qwen (Alibaba)</h3>
   {release_table(qwen, V["qwen"], price_mode="cn")}
@@ -636,8 +640,9 @@ body = f"""
   {release_table(deepseek, V["ds"], price_mode="cn")}
   <h3>가격의 구조</h3>
   {themes_html(price_notes)}
-  {('<h4>그 밖의 중국 랩</h4>' + '<ul class="tight">' + ''.join('<li><b>%s</b> — %s <span class="muted">(%s)</span></li>' % (e(o.get('lab','')), e(o.get('model','')), e(o.get('date',''))) for o in other_zh) + '</ul>') if other_zh else ''}
+  {('<h4>그 밖의 중국 랩 (2026)</h4><div class="tbl-scroll"><table><thead><tr><th style="width:86px">날짜</th><th style="width:170px">랩</th><th>모델 · 가격 메모</th></tr></thead><tbody>' + ''.join('<tr><td class="small nowrap">%s</td><td class="small">%s</td><td class="small"><b>%s</b> — %s</td></tr>' % (e(str(o.get('date',''))[:10]), e(o.get('lab','')), e(o.get('model','')), e(o.get('price_note',''))) for o in other_zh) + '</tbody></table></div>') if other_zh else ''}
 
+  {(('<div class="card"><h4>기록해 둘 것</h4>' + themes_html(status_notes) + '</div>') if status_notes else '')}
   <h2 id="compare"><span class="num">05</span>비용과 성능 — 연말 기준</h2>
   <h3>플래그십 단가 추이 (로그 눈금)</h3>
   <div class="chart" id="chart-price"></div>
@@ -645,7 +650,7 @@ body = f"""
 
   <h3>12월 시점 API 단가 비교</h3>
   <div class="chart" id="chart-cost"></div>
-  <p class="small muted">DeepSeek은 피크/오프피크 이중 가격(출력 $1.20/$0.60)이라 피크 기준으로 표기. GPT-6.1 Terra($1/$5)와 Claude Haiku 5.5($0.10/$0.50)는 같은 계열 안에서의 저가 라인.</p>
+  <p class="small muted">진한 막대 = 입력, 옅은 막대 = 출력 ($/1M 토큰, 로그 눈금). DeepSeek은 피크/오프피크 이중 가격(출력 $1.20/$0.60)이라 피크 기준으로 표기. GPT-6.1 Terra($1/$5)와 Claude Haiku 5.5($0.10/$0.50)는 같은 계열 안에서의 저가 라인.</p>
 
   <h3>벤치마크 비교</h3>
   {bench_select}
