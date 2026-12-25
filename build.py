@@ -29,6 +29,16 @@ def money(v):
     return e(v)
 
 
+def price_html(v):
+    """긴 가격 문자열은 ' / ' 기준으로 줄을 나눠 표 안에서 읽기 쉽게."""
+    if v in (None, ""):
+        return "—"
+    if isinstance(v, (int, float)):
+        return "$" + ("%g" % v)
+    parts = [x.strip() for x in str(v).split(" / ") if x.strip()]
+    return "<br>".join(e(x) for x in parts)
+
+
 def short(s, n=110):
     s = re.sub(r"\s+", " ", str(s or "")).strip()
     return s if len(s) <= n else s[: n - 1] + "…"
@@ -435,8 +445,10 @@ def cost_svg(rows, title, sub):
 # ───────────────────── 표 빌더 ─────────────────────
 def release_table(rows, T, notes, price_mode="usd", D=None):
     D = D or (lambda x: x)
-    h = ['<div class="tablewrap"><table class="wide"><thead><tr>',
-         '<th style="width:76px">%s</th><th>%s</th><th class="num">%s</th>' % (T["th_date"], T["th_model"], T["th_in"]),
+    h = ['<div class="tablewrap"><table class="wide">',
+         '<colgroup><col style="width:108px"><col><col style="width:150px"><col style="width:150px"><col style="width:110px"><col style="width:200px"></colgroup>',
+         '<thead><tr>',
+         '<th>%s</th><th>%s</th><th class="num">%s</th>' % (T["th_date"], T["th_model"], T["th_in"]),
          '<th class="num">%s</th><th>%s</th><th>%s</th>' % (T["th_out"], T["th_ctx"], T["th_bench"]), '</tr></thead><tbody>']
     for r in rows:
         sub = []
@@ -461,12 +473,12 @@ def release_table(rows, T, notes, price_mode="usd", D=None):
         if sub:
             h.append('<div class="small">%s</div>' % " · ".join(sub))
         if note:
-            h.append('<div class="small">%s</div>' % e(short(note, 190)))
+            h.append('<div class="small">%s</div>' % e(short(note, 132)))
         h.append("</td>")
         pin = r.get("price_input_per_mtok_usd") if price_mode == "usd" else r.get("price_in")
         pout = r.get("price_output_per_mtok_usd") if price_mode == "usd" else r.get("price_out")
-        h.append('<td class="num">%s</td>' % money(D(pin) if isinstance(pin, str) else pin))
-        h.append('<td class="num">%s</td>' % money(D(pout) if isinstance(pout, str) else pout))
+        h.append('<td class="num">%s</td>' % price_html(D(pin) if isinstance(pin, str) else pin))
+        h.append('<td class="num">%s</td>' % price_html(D(pout) if isinstance(pout, str) else pout))
         h.append('<td class="small">%s</td>' % e(ctx))
         h.append('<td class="small">%s</td>' % bmt)
         h.append("</tr>")
@@ -490,7 +502,9 @@ def sources_block(items, name, D=None):
 
 def chips_table(T, D=None):
     D = D or (lambda x: x)
-    h = ['<div class="tablewrap"><table class="wide"><thead><tr><th style="width:120px">%s</th><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>'
+    h = ['<div class="tablewrap"><table class="wide">',
+         '<colgroup><col style="width:120px"><col style="width:230px"><col style="width:120px"><col></colgroup>',
+         '<thead><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>'
          % (T["th_when"], T["th_prod"], T["th_vendor"], T["th_spec"])]
     for c in gpu["chips"]:
         sp = c.get("specs") or {}
@@ -504,7 +518,9 @@ def chips_table(T, D=None):
 
 def other_zh_table(T, other, D=None):
     D = D or (lambda x: x)
-    h = ['<div class="tablewrap"><table class="wide"><thead><tr><th style="width:90px">%s</th><th style="width:160px">%s</th><th>%s</th></tr></thead><tbody>'
+    h = ['<div class="tablewrap"><table class="wide">',
+         '<colgroup><col style="width:90px"><col style="width:150px"><col></colgroup>',
+         '<thead><tr><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>'
          % (T["th_date"], T["th_lab"], T["th_model_note"])]
     for o in other_zh:
         k = "%s — %s" % (o.get("lab", ""), o.get("model", ""))
@@ -519,7 +535,14 @@ PAGE_CSS = """
 /* ai-report 추가분: 벤더 색 + 넓은 표 + 차트 캡션 */
 :root{ --vq:#3b5b92; --vd:#8a6a1f; --vg:#4a5a61; }
 :root[data-theme="dark"]{ --vq:#8fb3f0; --vd:#e0b45c; --vg:#9fb0b6; }
-.tablewrap table.wide{ min-width: 940px; }
+.tablewrap table.wide{ min-width: 1000px; table-layout: fixed; word-break: normal; overflow-wrap: anywhere; }
+.tablewrap table.wide th, .tablewrap table.wide td{ padding: 12px 10px; }
+.tablewrap table.wide td:first-child{ padding-right: 12px; }
+.tablewrap table.wide th, .tablewrap table.wide td{ word-break: normal; overflow-wrap: anywhere; }
+.tablewrap table.wide th{ white-space: normal; }
+.tablewrap table.wide td.num{ white-space: normal; }
+.tablewrap table.wide td.small{ word-break: normal; }
+.tablewrap table.wide td:first-child{ white-space: nowrap; }
 details.script ul{ margin: 10px 0 0; padding-left: 18px; }
 details.script li{ margin: 4px 0; word-break: break-word; }
 .chartwrap .chartcap{ font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); margin: 10px 0 0; line-height: 1.55; }
